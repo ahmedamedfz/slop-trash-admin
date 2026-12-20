@@ -11,6 +11,9 @@ import { WasteCatalogModule } from './modules/WasteCatalogModule';
 import { UpgradeRoutesModule } from './modules/UpgradeRoutesModule';
 import { WorldTuningModule } from './modules/WorldTuningModule';
 import { AssetManagerModule } from './modules/AssetManagerModule';
+import { ValueChainStudioModule } from './modules/ValueChainStudioModule';
+import { StationCompoundModule } from './modules/StationCompoundModule';
+import { SatireEventStudioModule } from './modules/SatireEventStudioModule';
 
 function StudioApp() {
   const { notify } = useToast();
@@ -153,6 +156,9 @@ function StudioApp() {
         {activeModule === 'upgrades' && <UpgradeRoutesModule isAdmin={isAdmin} />}
         {activeModule === 'world' && <WorldTuningModule isAdmin={isAdmin} />}
         {activeModule === 'assets' && <AssetManagerModule isAdmin={isAdmin} />}
+        {activeModule === 'value_chain' && <ValueChainStudioModule isAdmin={isAdmin} />}
+        {activeModule === 'stations' && <StationCompoundModule />}
+        {activeModule === 'satire_events' && <SatireEventStudioModule />}
       </AppShell>
 
       {showChangePassword && (

@@ -195,4 +195,11 @@ export interface ConfigVersionRow {
   created_at?: string;
 }
 
-export type StudioModuleId = 'waste' | 'upgrades' | 'world' | 'assets';
+export type StudioModuleId =
+  | 'waste'
+  | 'upgrades'
+  | 'world'
+  | 'assets'
+  | 'value_chain'
+  | 'stations'
+  | 'satire_events';

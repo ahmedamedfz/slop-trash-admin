@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react';
 import {
   Box,
+  Factory,
+  GitBranch,
   HardHat,
   KeyRound,
   LogOut,
+  Megaphone,
   Package,
   ShieldAlert,
   ShieldCheck,
@@ -52,6 +55,24 @@ const NAV_ITEMS: Array<{
     label: 'Asset Manager & 3D',
     subtitle: 'GLB Storage · Live Viewport',
     icon: Box,
+  },
+  {
+    id: 'value_chain',
+    label: 'Value-Chain & Margin',
+    subtitle: '84 Mats · 70 Recipes · Validator',
+    icon: GitBranch,
+  },
+  {
+    id: 'stations',
+    label: '27-Station Compound Map',
+    subtitle: '6 Clusters · I/O Port Offsets',
+    icon: Factory,
+  },
+  {
+    id: 'satire_events',
+    label: 'Workers, Rain & Satire',
+    subtitle: 'Whistle · DLH · Publish/Rollback',
+    icon: Megaphone,
   },
 ];
 

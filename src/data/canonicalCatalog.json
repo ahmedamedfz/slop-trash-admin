@@ -1,0 +1,4329 @@
+{
+  "clusters": {
+    "organic_biofuel": {
+      "id": "organic_biofuel",
+      "nameId": "Klaster Organik & Biofuel",
+      "nameEn": "Organic & Biofuel Hub",
+      "centerX": -494,
+      "centerZ": 96,
+      "radius": 18,
+      "accentHex": "#22c55e"
+    },
+    "plastic_upcycling": {
+      "id": "plastic_upcycling",
+      "nameId": "Klaster Daur Ulang Plastik",
+      "nameEn": "Plastic Upcycling Plant",
+      "centerX": -484,
+      "centerZ": 144,
+      "radius": 18,
+      "accentHex": "#0ea5e9"
+    },
+    "paper_textile": {
+      "id": "paper_textile",
+      "nameId": "Klaster Kertas & Tekstil",
+      "nameEn": "Paper & Textile Workshop",
+      "centerX": -474,
+      "centerZ": 192,
+      "radius": 14,
+      "accentHex": "#ec4899"
+    },
+    "metal_glass": {
+      "id": "metal_glass",
+      "nameId": "Klaster Logam & Kaca",
+      "nameEn": "Metal & Glass Smelter",
+      "centerX": -460,
+      "centerZ": 236,
+      "radius": 14,
+      "accentHex": "#f97316"
+    },
+    "hazmat_ewaste": {
+      "id": "hazmat_ewaste",
+      "nameId": "Klaster Hazmat B3 & E-Waste",
+      "nameEn": "Hazmat B3 & E-Waste Lab",
+      "centerX": -440,
+      "centerZ": 282,
+      "radius": 16,
+      "accentHex": "#eab308"
+    },
+    "green_tech_lab": {
+      "id": "green_tech_lab",
+      "nameId": "Lab Teknologi Hijau",
+      "nameEn": "Green Tech Lab",
+      "centerX": -388,
+      "centerZ": 326,
+      "radius": 18,
+      "accentHex": "#10b981"
+    }
+  },
+  "materials": [
+    {
+      "id": "organic_veg",
+      "stage": "raw",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "loose",
+      "nameId": "Sisa Sayur & Buah",
+      "nameEn": "Fruit & Veg Scraps",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 3.2,
+      "marketRpPerKg": 1500,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "organic_veg",
+      "colorHex": "#52b788",
+      "accentHex": "#d8f3dc",
+      "eduNoteId": "Menyumbang ~45% volume TPST; bisa diolah jadi kompos, maggot BSF, atau biogas Bio-CNG.",
+      "eduNoteEn": "Makes up ~45% of landfill mass; convertible into compost, BSF maggots, or Bio-CNG."
+    },
+    {
+      "id": "organic_bone",
+      "stage": "raw",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "loose",
+      "nameId": "Tulang & Cangkang Keras",
+      "nameEn": "Bones & Hard Shells",
+      "tags": [
+        "Organic",
+        "Hard"
+      ],
+      "unitWeightKg": 2.4,
+      "marketRpPerKg": 2200,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "organic_bone",
+      "colorHex": "#f4ece1",
+      "accentHex": "#d4c3aa",
+      "eduNoteId": "Kaya kalsium & fosfor; dihancurkan jadi tepung tulang untuk pakan ternak dan pupuk.",
+      "eduNoteEn": "Rich in calcium and phosphorus; crushed into bone meal for animal feed and fertilizer."
+    },
+    {
+      "id": "organic_leaves",
+      "stage": "raw",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "loose",
+      "nameId": "Daun Kering & Ranting",
+      "nameEn": "Dry Leaves & Twigs",
+      "tags": [
+        "Organic",
+        "Combustible"
+      ],
+      "unitWeightKg": 0.5,
+      "marketRpPerKg": 1200,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "organic_leaves",
+      "colorHex": "#bc6c25",
+      "accentHex": "#dda15e",
+      "eduNoteId": "Sumber karbon tinggi (C:N); ideal untuk penyeimbang kompos atau briket biomassa.",
+      "eduNoteEn": "High-carbon feedstock; ideal as compost balancer or solid biomass briquettes."
+    },
+    {
+      "id": "organic_wood",
+      "stage": "raw",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "loose",
+      "nameId": "Kayu Palet / Furnitur Rusak",
+      "nameEn": "Scrap Wood & Pallets",
+      "tags": [
+        "Organic",
+        "Combustible",
+        "Reusable",
+        "Hard"
+      ],
+      "unitWeightKg": 2.5,
+      "marketRpPerKg": 2000,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "organic_wood",
+      "colorHex": "#9c6644",
+      "accentHex": "#e6ccb2",
+      "eduNoteId": "Kayu palet dapat direkondisi jadi mebel atau digiling jadi serbuk kayu & wood pellet.",
+      "eduNoteEn": "Pallet wood can be refurbished into furniture or ground into sawdust and wood pellets."
+    },
+    {
+      "id": "paper_cardboard",
+      "stage": "raw",
+      "group": "B",
+      "bagId": "bag_paper_textile",
+      "formFactor": "loose",
+      "nameId": "Kardus Kering",
+      "nameEn": "Dry Cardboard",
+      "tags": [
+        "Recyclable",
+        "Organic",
+        "Combustible"
+      ],
+      "unitWeightKg": 1.8,
+      "marketRpPerKg": 2800,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "paper_cardboard",
+      "colorHex": "#d4a373",
+      "accentHex": "#faedcd",
+      "eduNoteId": "Kardus kering bernilai tinggi bila dipress menjadi bal 25 kg sebelum dikirim ke pabrik kertas.",
+      "eduNoteEn": "Dry cardboard fetches higher rates when baled into 25 kg packs for paper mills."
+    },
+    {
+      "id": "paper_dirty",
+      "stage": "raw",
+      "group": "B",
+      "bagId": "bag_paper_textile",
+      "formFactor": "loose",
+      "nameId": "Kertas Kotor / Bungkus Nasi",
+      "nameEn": "Soiled Food Paper",
+      "tags": [
+        "Organic",
+        "Combustible",
+        "Dirty"
+      ],
+      "unitWeightKg": 0.3,
+      "marketRpPerKg": 900,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "paper_dirty",
+      "colorHex": "#a98467",
+      "accentHex": "#6c584c",
+      "eduNoteId": "Bungkus nasi berminyak ditolak pabrik daur ulang kertas, namun cocok untuk kompos atau RDF.",
+      "eduNoteEn": "Oil-soiled paper is rejected by paper mills, but works well as compost or RDF fuel."
+    },
+    {
+      "id": "textile_clothes",
+      "stage": "raw",
+      "group": "B",
+      "bagId": "bag_paper_textile",
+      "formFactor": "loose",
+      "nameId": "Pakaian Bekas Layak",
+      "nameEn": "Wearable Used Clothes",
+      "tags": [
+        "Reusable",
+        "Combustible",
+        "Dirty"
+      ],
+      "unitWeightKg": 2.5,
+      "marketRpPerKg": 3500,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "textile_clothes",
+      "colorHex": "#e76f51",
+      "accentHex": "#f4a261",
+      "eduNoteId": "Pakaian layak yang dicuci terlebih dulu menghasilkan margin thrift hampir dua kali lipat.",
+      "eduNoteEn": "Washing wearable clothes before curation nearly doubles thrift resale margins."
+    },
+    {
+      "id": "textile_scrap",
+      "stage": "raw",
+      "group": "B",
+      "bagId": "bag_paper_textile",
+      "formFactor": "loose",
+      "nameId": "Kain Perca / Sepatu Rusak",
+      "nameEn": "Scrap Fabric & Torn Shoes",
+      "tags": [
+        "Synthetic",
+        "Combustible",
+        "Recyclable"
+      ],
+      "unitWeightKg": 0.8,
+      "marketRpPerKg": 1800,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "textile_scrap",
+      "colorHex": "#6d597a",
+      "accentHex": "#b56576",
+      "eduNoteId": "Kain perca sintetis dapat dijahit menjadi keset/majun industri atau dijadikan bahan RDF.",
+      "eduNoteEn": "Synthetic fabric scraps can become industrial wipers/mats or high-calorific RDF fuel."
+    },
+    {
+      "id": "plastic_pet_clear",
+      "stage": "raw",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "loose",
+      "nameId": "Botol Plastik Bening (PET)",
+      "nameEn": "Clear PET Bottle",
+      "tags": [
+        "Recyclable",
+        "Synthetic",
+        "Combustible"
+      ],
+      "unitWeightKg": 0.15,
+      "marketRpPerKg": 5200,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "plastic_pet_clear",
+      "colorHex": "#38bdf8",
+      "accentHex": "#e0f2fe",
+      "eduNoteId": "Botol PET bening paling dicari industri daur ulang untuk dijadikan bijih rPET food-grade.",
+      "eduNoteEn": "Clear PET bottles are prized feedstock for food-grade rPET pellet recycling."
+    },
+    {
+      "id": "plastic_pet_dirty",
+      "stage": "raw",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "loose",
+      "nameId": "Botol Plastik Kotor / Labelan",
+      "nameEn": "Dirty Labeled Bottle",
+      "tags": [
+        "Recyclable",
+        "Synthetic",
+        "Combustible",
+        "Dirty"
+      ],
+      "unitWeightKg": 0.25,
+      "marketRpPerKg": 4400,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "plastic_pet_dirty",
+      "colorHex": "#2a9d8f",
+      "accentHex": "#e9c46a",
+      "eduNoteId": "Botol berlabel & kotor dipotong harga di lapak; cuci & lepas label agar nilainya melonjak.",
+      "eduNoteEn": "Dirty labeled bottles suffer steep discounts; wash and strip labels to unlock full value."
+    },
+    {
+      "id": "plastic_hdpe",
+      "stage": "raw",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "loose",
+      "nameId": "Ember / Plastik Keras (HDPE)",
+      "nameEn": "Hard Plastic Bucket (HDPE)",
+      "tags": [
+        "Recyclable",
+        "Synthetic",
+        "Hard",
+        "Reusable"
+      ],
+      "unitWeightKg": 1,
+      "marketRpPerKg": 3600,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "plastic_hdpe",
+      "colorHex": "#fb8500",
+      "accentHex": "#ffb703",
+      "eduNoteId": "Plastik HDPE tahan kimia; dapat ditambal ulang atau digiling menjadi pelet industri.",
+      "eduNoteEn": "Chemically tough HDPE can be repaired for reuse or ground into industrial pellets."
+    },
+    {
+      "id": "plastic_sachet",
+      "stage": "raw",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "loose",
+      "nameId": "Kemasan Sachet (Kopi/Mi)",
+      "nameEn": "Multilayer Sachet",
+      "tags": [
+        "Synthetic",
+        "Combustible",
+        "Dirty"
+      ],
+      "unitWeightKg": 0.1,
+      "marketRpPerKg": 2200,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "plastic_sachet",
+      "colorHex": "#f72585",
+      "accentHex": "#ffd166",
+      "eduNoteId": "Lapisan aluminium foil + PP/PE menyatu sehingga harus diolah via press termal RDF/paving.",
+      "eduNoteEn": "Multilayer foil+PP/PE cannot be cleanly pelletized; suited for RDF fuel or paving blocks."
+    },
+    {
+      "id": "plastic_styrofoam",
+      "stage": "raw",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "loose",
+      "nameId": "Styrofoam",
+      "nameEn": "Styrofoam",
+      "tags": [
+        "Synthetic",
+        "Combustible",
+        "Toxic"
+      ],
+      "unitWeightKg": 0.2,
+      "marketRpPerKg": 2600,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "plastic_styrofoam",
+      "colorHex": "#f8fafc",
+      "accentHex": "#cbd5e1",
+      "eduNoteId": "Jangan dibakar suhu rendah karena asap stirena beracun; gunakan thermal densifier.",
+      "eduNoteEn": "Never open-burn due to toxic styrene fumes; compact safely via thermal densifier."
+    },
+    {
+      "id": "plastic_tire",
+      "stage": "raw",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "loose",
+      "nameId": "Ban Bekas / Karet",
+      "nameEn": "Used Tires & Rubber",
+      "tags": [
+        "Synthetic",
+        "Combustible",
+        "Reusable",
+        "Hard"
+      ],
+      "unitWeightKg": 3.5,
+      "marketRpPerKg": 2400,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "plastic_tire",
+      "colorHex": "#334155",
+      "accentHex": "#64748b",
+      "eduNoteId": "Ban bekas mengandung karet vulkanisir dan kawat baja yang bisa dipisah menjadi crumb rubber.",
+      "eduNoteEn": "Used tires yield vulcanized crumb rubber for asphalt plus recoverable steel wire."
+    },
+    {
+      "id": "metal_aluminum",
+      "stage": "raw",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "loose",
+      "nameId": "Kaleng Aluminium",
+      "nameEn": "Aluminum Can",
+      "tags": [
+        "Recyclable",
+        "Metallic",
+        "Reusable"
+      ],
+      "unitWeightKg": 1.5,
+      "marketRpPerKg": 9500,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "metal_aluminum",
+      "colorHex": "#e63946",
+      "accentHex": "#e2e8f0",
+      "eduNoteId": "Daur ulang aluminium menghemat ~95% energi dibanding peleburan bijih bauksit baru.",
+      "eduNoteEn": "Recycling aluminum saves ~95% energy compared to smelting virgin bauxite ore."
+    },
+    {
+      "id": "metal_iron",
+      "stage": "raw",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "loose",
+      "nameId": "Besi Tua / Paku Karatan",
+      "nameEn": "Rusty Scrap Iron & Nails",
+      "tags": [
+        "Recyclable",
+        "Metallic",
+        "Hard",
+        "Sharp"
+      ],
+      "unitWeightKg": 6.5,
+      "marketRpPerKg": 6200,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "metal_iron",
+      "colorHex": "#9a3412",
+      "accentHex": "#94a3b8",
+      "eduNoteId": "Besi tua berisiko melukai tangan (Sharp); serpihan padat siap dilebur menjadi ingot baja.",
+      "eduNoteEn": "Scrap iron poses laceration risks; shredded scrap melts efficiently into steel ingots."
+    },
+    {
+      "id": "metal_aerosol",
+      "stage": "raw",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "loose",
+      "nameId": "Kaleng Cat / Aerosol Bekas",
+      "nameEn": "Aerosol & Paint Cans",
+      "tags": [
+        "Metallic",
+        "Toxic",
+        "Hard"
+      ],
+      "unitWeightKg": 0.7,
+      "marketRpPerKg": 5000,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "metal_aerosol",
+      "colorHex": "#eab308",
+      "accentHex": "#ef4444",
+      "eduNoteId": "Kaleng bertekanan sisa cat wajib dinetralkan propelan & residu B3 sebelum dilebur.",
+      "eduNoteEn": "Pressurized paint cans must be depressurized and neutralized before smelting."
+    },
+    {
+      "id": "glass_bottle",
+      "stage": "raw",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "loose",
+      "nameId": "Botol Kaca Utuh",
+      "nameEn": "Intact Glass Bottle",
+      "tags": [
+        "Reusable",
+        "Recyclable",
+        "Hard"
+      ],
+      "unitWeightKg": 0.9,
+      "marketRpPerKg": 4000,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "glass_bottle",
+      "colorHex": "#10b981",
+      "accentHex": "#a7f3d0",
+      "eduNoteId": "Botol kaca utuh jauh lebih hemat energi jika disterilisasi ulang dibanding dilebur.",
+      "eduNoteEn": "Intact glass bottles save far more energy when sterilized for refill than remelted."
+    },
+    {
+      "id": "glass_shards",
+      "stage": "raw",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "loose",
+      "nameId": "Pecahan Kaca / Beling",
+      "nameEn": "Broken Glass Shards",
+      "tags": [
+        "Recyclable",
+        "Sharp",
+        "Hard"
+      ],
+      "unitWeightKg": 4.8,
+      "marketRpPerKg": 4800,
+      "buyerTier": "lapak_loak",
+      "hazardousIfStored": false,
+      "meshAssetKey": "glass_shards",
+      "colorHex": "#06b6d4",
+      "accentHex": "#cffafe",
+      "eduNoteId": "Beling tajam wajib memakai sarung tangan anti-sayat; diolah jadi cullet bahan fiberglass.",
+      "eduNoteEn": "Sharp shards require cut-proof gloves; crushed into cullet for fiberglass and bottles."
+    },
+    {
+      "id": "hazmat_battery",
+      "stage": "raw",
+      "group": "E",
+      "bagId": "bag_hazmat",
+      "formFactor": "loose",
+      "nameId": "Baterai Bekas",
+      "nameEn": "Used Batteries",
+      "tags": [
+        "Toxic",
+        "Metallic",
+        "Precious"
+      ],
+      "unitWeightKg": 0.4,
+      "marketRpPerKg": 14000,
+      "buyerTier": "pemda_b3",
+      "hazardousIfStored": true,
+      "meshAssetKey": "hazmat_battery",
+      "colorHex": "#f59e0b",
+      "accentHex": "#1e293b",
+      "eduNoteId": "Mengandung logam berat Pb/Cd/Li; kebocoran mencemari tanah, namun bernilai tinggi via ekstraksi.",
+      "eduNoteEn": "Contains heavy metals (Pb/Cd/Li); toxic if leaked, but valuable via hydrometallurgy."
+    },
+    {
+      "id": "hazmat_neon",
+      "stage": "raw",
+      "group": "E",
+      "bagId": "bag_hazmat",
+      "formFactor": "loose",
+      "nameId": "Lampu Neon / Bohlam",
+      "nameEn": "Fluorescent Tubes & Bulbs",
+      "tags": [
+        "Toxic",
+        "Sharp",
+        "Precious"
+      ],
+      "unitWeightKg": 0.45,
+      "marketRpPerKg": 12000,
+      "buyerTier": "pemda_b3",
+      "hazardousIfStored": true,
+      "meshAssetKey": "hazmat_neon",
+      "colorHex": "#fef08a",
+      "accentHex": "#94a3b8",
+      "eduNoteId": "Menyimpan uap merkuri (Hg) berbahaya; penangkapan vakum memisahkan kaca cullet & fosfor netral.",
+      "eduNoteEn": "Traps mercury vapor (Hg); vacuum capture safely separates clean cullet and phosphor powder."
+    },
+    {
+      "id": "hazmat_ewaste",
+      "stage": "raw",
+      "group": "E",
+      "bagId": "bag_hazmat",
+      "formFactor": "loose",
+      "nameId": "HP / Elektronik Rusak (E-Waste)",
+      "nameEn": "Broken Electronics (E-Waste)",
+      "tags": [
+        "Precious",
+        "Toxic",
+        "Metallic",
+        "Reusable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 0.6,
+      "marketRpPerKg": 28000,
+      "buyerTier": "pemda_b3",
+      "hazardousIfStored": true,
+      "meshAssetKey": "hazmat_ewaste",
+      "colorHex": "#6366f1",
+      "accentHex": "#facc15",
+      "eduNoteId": "Urban mining: 1 ton PCB bekas mengandung jauh lebih banyak emas & tembaga dibanding bijih tambang.",
+      "eduNoteEn": "Urban mining: scrap PCBs concentrate far more gold and copper per ton than raw ore."
+    },
+    {
+      "id": "hazmat_medical",
+      "stage": "raw",
+      "group": "E",
+      "bagId": "bag_hazmat",
+      "formFactor": "loose",
+      "nameId": "Popok / Residu Medis",
+      "nameEn": "Diapers & Medical Residue",
+      "tags": [
+        "Synthetic",
+        "Dirty",
+        "Toxic"
+      ],
+      "unitWeightKg": 0.7,
+      "marketRpPerKg": 1000,
+      "buyerTier": "pemda_b3",
+      "hazardousIfStored": true,
+      "meshAssetKey": "hazmat_medical",
+      "colorHex": "#ec4899",
+      "accentHex": "#fce7f3",
+      "eduNoteId": "Residu patogen non-daur ulang wajib dibakar >1.000°C dengan scrubber & subsidi retribusi Pemda.",
+      "eduNoteEn": "Pathogenic residue requires >1,000°C scrubbed incineration with municipal tipping subsidy."
+    },
+    {
+      "id": "mat_pet_washed",
+      "stage": "intermediate",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "crate",
+      "nameId": "Botol PET Bersih",
+      "nameEn": "Washed PET Bottles",
+      "tags": [
+        "Recyclable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 10,
+      "marketRpPerKg": 6800,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "crate_pet",
+      "colorHex": "#38bdf8",
+      "accentHex": "#e0f2fe",
+      "eduNoteId": "Label, tutup beda jenis, dan lumpur sudah dilepas sehingga siap dipress bal 25 kg atau dicacah.",
+      "eduNoteEn": "Labels, mixed caps, and grime removed; ready for 25 kg baling or shredding."
+    },
+    {
+      "id": "mat_pet_bale",
+      "stage": "intermediate",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "bale",
+      "nameId": "Bal Botol PET Kiloan",
+      "nameEn": "PET Bottle Bale (25 kg)",
+      "tags": [
+        "Recyclable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 9400,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "bale_pet",
+      "colorHex": "#0284c7",
+      "accentHex": "#bae6fd",
+      "eduNoteId": "Pemadatan hidrolik 25 kg menaikkan densitas angkut drastis — titik jual standar Pengepul Besar.",
+      "eduNoteEn": "25 kg hydraulic compaction slashes transport volume — standard big-collector trade pack."
+    },
+    {
+      "id": "mat_pet_flakes",
+      "stage": "intermediate",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "sack",
+      "nameId": "Cacahan / Serpih rPET",
+      "nameEn": "rPET Flakes",
+      "tags": [
+        "Recyclable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 50,
+      "marketRpPerKg": 12500,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "sack_flakes_blue",
+      "colorHex": "#0ea5e9",
+      "accentHex": "#f0f9ff",
+      "eduNoteId": "Serpihan bersih bebas PVC/tutup hasil float-sink & friction washer; bahan baku tekstil dan pelet.",
+      "eduNoteEn": "PVC-free flakes from float-sink & friction wash; feedstock for fibers and pellet extrusion."
+    },
+    {
+      "id": "mat_hdpe_washed",
+      "stage": "intermediate",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "crate",
+      "nameId": "Plastik HDPE Bersih",
+      "nameEn": "Washed HDPE Scrap",
+      "tags": [
+        "Recyclable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 10,
+      "marketRpPerKg": 6200,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "crate_hdpe",
+      "colorHex": "#fb8500",
+      "accentHex": "#fde68a",
+      "eduNoteId": "Pecahan ember & jeriken bersih bebas sisa minyak/sabun, siap dipress bal atau dicacah.",
+      "eduNoteEn": "Clean rigid HDPE bucket scrap stripped of residues, ready for baling or shredding."
+    },
+    {
+      "id": "mat_hdpe_bale",
+      "stage": "intermediate",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "bale",
+      "nameId": "Bal HDPE Kiloan",
+      "nameEn": "HDPE Bale (25 kg)",
+      "tags": [
+        "Recyclable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 11600,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "bale_hdpe",
+      "colorHex": "#ea580c",
+      "accentHex": "#fed7aa",
+      "eduNoteId": "Bal padat plastik keras HDPE 25 kg yang langsung diterima pengepul industri.",
+      "eduNoteEn": "Dense 25 kg rigid HDPE bale accepted directly by industrial aggregators."
+    },
+    {
+      "id": "mat_hdpe_flakes",
+      "stage": "intermediate",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "sack",
+      "nameId": "Cacahan HDPE",
+      "nameEn": "HDPE Flakes",
+      "tags": [
+        "Recyclable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 50,
+      "marketRpPerKg": 13500,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "sack_flakes_orange",
+      "colorHex": "#f97316",
+      "accentHex": "#ffedd5",
+      "eduNoteId": "Cacahan polimer HDPE kering untuk diekstrusi jadi bijih plastik pipa atau kontainer.",
+      "eduNoteEn": "Dry HDPE polymer flakes fed into extruders for pipes and molded containers."
+    },
+    {
+      "id": "mat_sachet_clean",
+      "stage": "intermediate",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "crate",
+      "nameId": "Sachet Multilayer Bersih",
+      "nameEn": "Cleaned Multilayer Sachets",
+      "tags": [
+        "Synthetic",
+        "Combustible"
+      ],
+      "unitWeightKg": 10,
+      "marketRpPerKg": 4800,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "crate_sachet",
+      "colorHex": "#f72585",
+      "accentHex": "#fbcfe8",
+      "eduNoteId": "Bebas sisa kopi/bumbu agar tidak berasap lembab saat dipress termal menjadi RDF atau paving.",
+      "eduNoteEn": "Stripped of food residue for cleaner thermal pressing into RDF briquettes or paving blocks."
+    },
+    {
+      "id": "mat_steel_wire",
+      "stage": "intermediate",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "crate",
+      "nameId": "Kawat Baja Ban",
+      "nameEn": "Tire Steel Bead Wire",
+      "tags": [
+        "Recyclable",
+        "Metallic",
+        "Hard"
+      ],
+      "unitWeightKg": 15,
+      "marketRpPerKg": 7500,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "crate_wire",
+      "colorHex": "#64748b",
+      "accentHex": "#cbd5e1",
+      "eduNoteId": "Produk sampingan penghancuran ban bekas; kawat baja berkekuatan tinggi siap dilebur di smelter.",
+      "eduNoteEn": "Byproduct of tire shredding; high-tensile bead wire ready for induction smelting."
+    },
+    {
+      "id": "mat_organic_chopped",
+      "stage": "intermediate",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "crate",
+      "nameId": "Cacahan / Slurry Organik",
+      "nameEn": "Chopped Organic Slurry",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 20,
+      "marketRpPerKg": 1800,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "crate_organic",
+      "colorHex": "#65a30d",
+      "accentHex": "#d9f99d",
+      "eduNoteId": "Ukuran partikel kecil mempercepat fermentasi aerob kompos, pakan larva BSF, & biogas.",
+      "eduNoteEn": "Fine particle size speeds aerobic composting, BSF larval feeding, and anaerobic digestion."
+    },
+    {
+      "id": "mat_fresh_larvae",
+      "stage": "intermediate",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "crate",
+      "nameId": "Larva Maggot BSF Segar",
+      "nameEn": "Fresh BSF Larvae",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 10,
+      "marketRpPerKg": 8500,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "crate_larvae",
+      "colorHex": "#ca8a04",
+      "accentHex": "#fef08a",
+      "eduNoteId": "Kaya protein & lemak; dapat dikeringkan & diperas untuk maggot kering serta minyak biodiesel.",
+      "eduNoteEn": "High in protein and lipids; ready for drying and screw-pressing into feed meal and oil."
+    },
+    {
+      "id": "mat_bsf_oil",
+      "stage": "intermediate",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "drum",
+      "nameId": "Minyak Larva BSF",
+      "nameEn": "BSF Larval Oil",
+      "tags": [
+        "Organic",
+        "Combustible"
+      ],
+      "unitWeightKg": 20,
+      "marketRpPerKg": 18000,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "drum_oil",
+      "colorHex": "#d97706",
+      "accentHex": "#fde68a",
+      "eduNoteId": "Lemak nabati-hewani hasil screw press BSF; bahan baku transesterifikasi Biodiesel B100.",
+      "eduNoteEn": "Rendered larval lipid from screw pressing; prime feedstock for B100 biodiesel."
+    },
+    {
+      "id": "mat_sawdust",
+      "stage": "intermediate",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "sack",
+      "nameId": "Serbuk Kayu Industri",
+      "nameEn": "Industrial Sawdust",
+      "tags": [
+        "Organic",
+        "Combustible"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 4800,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "sack_sawdust",
+      "colorHex": "#b45309",
+      "accentHex": "#fde68a",
+      "eduNoteId": "Hasil giling kayu palet; siap dipadatkan menjadi wood pellet berkalori tinggi.",
+      "eduNoteEn": "Ground pallet wood ready to be densified into high-calorific wood pellets."
+    },
+    {
+      "id": "mat_cardboard_bale",
+      "stage": "intermediate",
+      "group": "B",
+      "bagId": "bag_paper_textile",
+      "formFactor": "bale",
+      "nameId": "Bal Kardus Kiloan",
+      "nameEn": "Cardboard Bale (25 kg)",
+      "tags": [
+        "Recyclable",
+        "Organic",
+        "Combustible"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 4200,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "bale_cardboard",
+      "colorHex": "#c2854b",
+      "accentHex": "#faedcd",
+      "eduNoteId": "Bal kardus padat 25 kg memudahkan pengiriman ke pabrik kertas / hydro-pulper.",
+      "eduNoteEn": "Standard 25 kg cardboard bale accepted by paper mills and hydro-pulpers."
+    },
+    {
+      "id": "mat_clean_clothes",
+      "stage": "intermediate",
+      "group": "B",
+      "bagId": "bag_paper_textile",
+      "formFactor": "crate",
+      "nameId": "Pakaian Bekas Bersih",
+      "nameEn": "Washed Used Clothes",
+      "tags": [
+        "Reusable",
+        "Combustible"
+      ],
+      "unitWeightKg": 10,
+      "marketRpPerKg": 6300,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "crate_clothes",
+      "colorHex": "#e76f51",
+      "accentHex": "#fed7aa",
+      "eduNoteId": "Pakaian bebas bau & kotoran siap dikurasi di Meja Servis Thrift untuk harga puncak.",
+      "eduNoteEn": "Freshly laundered garments ready for curation at the Thrift & Repair bench."
+    },
+    {
+      "id": "mat_alu_bale",
+      "stage": "intermediate",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "bale",
+      "nameId": "Bal Kaleng Aluminium",
+      "nameEn": "Aluminum Can Bale (25 kg)",
+      "tags": [
+        "Recyclable",
+        "Metallic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 15500,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "bale_alu",
+      "colorHex": "#dc2626",
+      "accentHex": "#f1f5f9",
+      "eduNoteId": "Kaleng yang dipress bal menghemat ruang tungku dan meningkatkan rendemen peleburan.",
+      "eduNoteEn": "Baled aluminum cans optimize furnace loading and improve melt recovery."
+    },
+    {
+      "id": "mat_iron_shred",
+      "stage": "intermediate",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "crate",
+      "nameId": "Serpihan Besi Padat",
+      "nameEn": "Shredded Scrap Iron",
+      "tags": [
+        "Recyclable",
+        "Metallic",
+        "Hard"
+      ],
+      "unitWeightKg": 20,
+      "marketRpPerKg": 9500,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "crate_iron",
+      "colorHex": "#7c2d12",
+      "accentHex": "#cbd5e1",
+      "eduNoteId": "Besi tua yang sudah diseragamkan ukurannya siap masuk smelter induksi menjadi ingot baja.",
+      "eduNoteEn": "Uniformly shredded iron scrap ready to melt into structural steel ingots."
+    },
+    {
+      "id": "mat_neutral_tin",
+      "stage": "intermediate",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "crate",
+      "nameId": "Logam Kaleng Netral",
+      "nameEn": "Neutralized Tin Scrap",
+      "tags": [
+        "Recyclable",
+        "Metallic"
+      ],
+      "unitWeightKg": 15,
+      "marketRpPerKg": 10500,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "crate_tin",
+      "colorHex": "#eab308",
+      "accentHex": "#fef9c3",
+      "eduNoteId": "Kaleng aerosol yang sudah dikosongkan gas & residu catnya — aman masuk tungku smelter.",
+      "eduNoteEn": "Depressurized, residue-free aerosol cans — now safe for induction smelting."
+    },
+    {
+      "id": "mat_black_mass",
+      "stage": "intermediate",
+      "group": "E",
+      "bagId": "bag_hazmat",
+      "formFactor": "drum",
+      "nameId": "Black Mass Baterai",
+      "nameEn": "Battery Black Mass",
+      "tags": [
+        "Metallic",
+        "Precious",
+        "Toxic"
+      ],
+      "unitWeightKg": 20,
+      "marketRpPerKg": 28000,
+      "buyerTier": "pabrik_offtaker",
+      "hazardousIfStored": true,
+      "meshAssetKey": "drum_hazmat_dark",
+      "colorHex": "#334155",
+      "accentHex": "#f59e0b",
+      "eduNoteId": "Serbuk katoda/anoda kaya litium, kobalt & seng hasil pencacahan baterai secara aman.",
+      "eduNoteEn": "Lithium-, zinc-, and cobalt-rich cathode powder recovered from safe battery shredding."
+    },
+    {
+      "id": "prod_pet_pellets",
+      "stage": "final",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "bag_25kg",
+      "nameId": "Bijih Plastik / Pelet rPET",
+      "nameEn": "rPET Plastic Pellets",
+      "tags": [
+        "Recyclable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 16500,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "bag_pellet_blue",
+      "colorHex": "#0369a1",
+      "accentHex": "#e0f2fe",
+      "eduNoteId": "Nilai puncak daur ulang mekanis PET; siap masuk mesin blow/injection molding pabrik.",
+      "eduNoteEn": "Peak mechanical PET recycling output; ready for bottle blow/injection molding."
+    },
+    {
+      "id": "prod_patched_bucket",
+      "stage": "final",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "pallet",
+      "nameId": "Ember Tambalan",
+      "nameEn": "Repaired HDPE Buckets",
+      "tags": [
+        "Reusable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 10,
+      "marketRpPerKg": 10000,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "pallet_bucket",
+      "colorHex": "#ea580c",
+      "accentHex": "#ffedd5",
+      "eduNoteId": "Rekondisi langsung hemat energi peleburan; laku cepat untuk kebutuhan rumah tangga & proyek.",
+      "eduNoteEn": "Direct repair avoids melting energy entirely; sold locally for utility and construction."
+    },
+    {
+      "id": "prod_hdpe_pellets",
+      "stage": "final",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "bag_25kg",
+      "nameId": "Bijih Plastik HDPE",
+      "nameEn": "HDPE Plastic Pellets",
+      "tags": [
+        "Recyclable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 16000,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "bag_pellet_orange",
+      "colorHex": "#c2410c",
+      "accentHex": "#fed7aa",
+      "eduNoteId": "Pelet seragam untuk bahan baku pipa, crate industri, dan jeriken daur ulang.",
+      "eduNoteEn": "Uniform HDPE pellets for recycled pipes, industrial crates, and jerrycans."
+    },
+    {
+      "id": "prod_rdf_briquette",
+      "stage": "final",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "bale",
+      "nameId": "Briket RDF Semen",
+      "nameEn": "RDF Cement Fuel Briquette",
+      "tags": [
+        "Combustible",
+        "Synthetic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 7800,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "bale_rdf",
+      "colorHex": "#be185d",
+      "accentHex": "#fbcfe8",
+      "eduNoteId": "Refuse-Derived Fuel menggantikan sebagian batu bara di tanur pabrik semen bersuhu tinggi.",
+      "eduNoteEn": "Refuse-Derived Fuel co-fired in high-temp cement kilns to offset coal usage."
+    },
+    {
+      "id": "prod_plastic_paving",
+      "stage": "final",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "pallet",
+      "nameId": "Paving Block Plastik",
+      "nameEn": "Plastic Paving Blocks",
+      "tags": [
+        "Synthetic",
+        "Hard"
+      ],
+      "unitWeightKg": 30,
+      "marketRpPerKg": 11200,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "pallet_paving",
+      "colorHex": "#9d174d",
+      "accentHex": "#f9a8d4",
+      "eduNoteId": "Sachet multilayer dilelehkan & dicetak dengan pasir menjadi bata halaman tahan air.",
+      "eduNoteEn": "Multilayer sachets molded with sand into durable, water-resistant paving blocks."
+    },
+    {
+      "id": "prod_ps_ingot",
+      "stage": "final",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "ingot",
+      "nameId": "Ingot Polistirena (PS)",
+      "nameEn": "Densified PS Ingot",
+      "tags": [
+        "Recyclable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 15,
+      "marketRpPerKg": 11500,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "ingot_ps",
+      "colorHex": "#e2e8f0",
+      "accentHex": "#94a3b8",
+      "eduNoteId": "Styrofoam dikompaksi termal 90% lebih kecil menjadi ingot bahan lem industri & batako ringan.",
+      "eduNoteEn": "EPS foam compacted 90% smaller into ingots for adhesives and lightweight blocks."
+    },
+    {
+      "id": "prod_tire_planter",
+      "stage": "final",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "pallet",
+      "nameId": "Pot & Furnitur Ban",
+      "nameEn": "Garden Tire Planter",
+      "tags": [
+        "Reusable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 15,
+      "marketRpPerKg": 7800,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "pallet_tire",
+      "colorHex": "#334155",
+      "accentHex": "#22c55e",
+      "eduNoteId": "Upcycling ban bekas tanpa pemanasan jadi pot tanaman, kursi taman, dan pembatas jalan.",
+      "eduNoteEn": "Low-energy upcycling of tires into planters, park benches, and safety bollards."
+    },
+    {
+      "id": "prod_rubber_crumb",
+      "stage": "final",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "sack",
+      "nameId": "Cacahan Aspal Karet",
+      "nameEn": "Crumb Rubber Granules",
+      "tags": [
+        "Recyclable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 40,
+      "marketRpPerKg": 10500,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "sack_rubber",
+      "colorHex": "#1e293b",
+      "accentHex": "#64748b",
+      "eduNoteId": "Campuran aspal modifikasi karet yang memperpanjang umur jalan raya & meredam bising.",
+      "eduNoteEn": "Rubberized asphalt additive extending road lifespan and reducing traffic noise."
+    },
+    {
+      "id": "prod_basic_compost",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "sack",
+      "nameId": "Pupuk Kompos Curah",
+      "nameEn": "Organic Compost",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 3500,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "sack_compost",
+      "colorHex": "#3f6212",
+      "accentHex": "#a3e635",
+      "eduNoteId": "Hasil fermentasi aerobik yang memulihkan unsur hara & struktur gembur tanah pertanian.",
+      "eduNoteEn": "Aerobically fermented soil amendment restoring nutrients and moisture retention."
+    },
+    {
+      "id": "prod_poc_liquid",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "drum",
+      "nameId": "Pupuk Organik Cair (POC)",
+      "nameEn": "Liquid Organic Fertilizer",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 20,
+      "marketRpPerKg": 6500,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "drum_poc",
+      "colorHex": "#15803d",
+      "accentHex": "#bbf7d0",
+      "eduNoteId": "Sari lindi terkontrol dari drum komposter — nutrisi cair cepat serap untuk hortikultura.",
+      "eduNoteEn": "Captured fermentation liquid delivering fast-acting nutrients for horticulture."
+    },
+    {
+      "id": "prod_dried_maggot",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "sack",
+      "nameId": "Maggot BSF Kering",
+      "nameEn": "Dried BSF Maggots",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 15,
+      "marketRpPerKg": 22000,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "sack_maggot",
+      "colorHex": "#b45309",
+      "accentHex": "#fde68a",
+      "eduNoteId": "Sumber protein alternatif (~42%) pengganti tepung ikan untuk pakan unggas & budidaya lele.",
+      "eduNoteEn": "Sustainable ~42% protein replacement for fishmeal in poultry and aquaculture feed."
+    },
+    {
+      "id": "prod_kasgot",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "sack",
+      "nameId": "Pupuk Kasgot (Frass)",
+      "nameEn": "BSF Frass Fertilizer",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 4500,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "sack_kasgot",
+      "colorHex": "#713f12",
+      "accentHex": "#d9f99d",
+      "eduNoteId": "Bekas maggot (frass) kaya nitrogen organik & kitin alami yang menekan jamur akar.",
+      "eduNoteEn": "Nutrient-dense larval frass rich in organic nitrogen and natural chitin."
+    },
+    {
+      "id": "prod_biocng",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "cylinder",
+      "nameId": "Tabung Bio-CNG (Biogas)",
+      "nameEn": "Bio-CNG Gas Cylinder",
+      "tags": [
+        "Organic",
+        "Combustible"
+      ],
+      "unitWeightKg": 15,
+      "marketRpPerKg": 24000,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "cylinder_biocng",
+      "colorHex": "#0f766e",
+      "accentHex": "#99f6e4",
+      "eduNoteId": "Gas metana (CH₄) yang ditangkap & dimurnikan via H₂S scrubber — mencegah emisi gas rumah kaca!",
+      "eduNoteEn": "Captured landfill methane purified via H₂S scrubber into clean compressed fuel gas."
+    },
+    {
+      "id": "prod_digestate",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "drum",
+      "nameId": "Pupuk Lumpur Digestate",
+      "nameEn": "Anaerobic Digestate",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 3200,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "drum_digestate",
+      "colorHex": "#4d7c0f",
+      "accentHex": "#d9f99d",
+      "eduNoteId": "Residu padat-cair bebas bau hasil biodigester; pupuk alami stabil bagi perkebunan.",
+      "eduNoteEn": "Low-odor nutrient slurry discharged from anaerobic digestion for agriculture."
+    },
+    {
+      "id": "prod_biodiesel",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "drum",
+      "nameId": "Biodiesel B100",
+      "nameEn": "BSF Biodiesel B100",
+      "tags": [
+        "Organic",
+        "Combustible"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 32000,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "drum_biodiesel",
+      "colorHex": "#047857",
+      "accentHex": "#6ee7b7",
+      "eduNoteId": "Bahan bakar nabati terbarukan hasil transesterifikasi minyak larva BSF.",
+      "eduNoteEn": "Renewable B100 drop-in biofuel synthesized via transesterification of BSF oil."
+    },
+    {
+      "id": "prod_glycerol",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "drum",
+      "nameId": "Gliserol Industri",
+      "nameEn": "Industrial Glycerol",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 20,
+      "marketRpPerKg": 12000,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "drum_glycerol",
+      "colorHex": "#0d9488",
+      "accentHex": "#ccfbf1",
+      "eduNoteId": "Produk sampingan reaktor biodiesel; bahan baku sabun, kosmetik, & industri kimia.",
+      "eduNoteEn": "Co-product of biodiesel synthesis used in soaps, cosmetics, and chemical plants."
+    },
+    {
+      "id": "prod_bone_meal",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "sack",
+      "nameId": "Tepung Tulang Kalsium",
+      "nameEn": "Calcium Bone Meal",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 11000,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "sack_bone",
+      "colorHex": "#f5f0e6",
+      "accentHex": "#d6c7b2",
+      "eduNoteId": "Pupuk fosfat lambat urai & suplemen mineral tinggi kalsium bagi peternakan.",
+      "eduNoteEn": "Slow-release phosphate fertilizer and high-calcium livestock mineral supplement."
+    },
+    {
+      "id": "prod_carbon_compost",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "sack",
+      "nameId": "Kompos Kaya Karbon",
+      "nameEn": "Carbon-Rich Compost",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 3800,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "sack_carbon",
+      "colorHex": "#92400e",
+      "accentHex": "#fcd34d",
+      "eduNoteId": "Kompos daun kering yang ideal sebagai mulsa penjaga kelembapan lahan.",
+      "eduNoteEn": "Dry-leaf humus ideal as moisture-locking agricultural mulch."
+    },
+    {
+      "id": "prod_biomass_briquette",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "bale",
+      "nameId": "Briket Biomassa",
+      "nameEn": "Biomass Briquette",
+      "tags": [
+        "Organic",
+        "Combustible"
+      ],
+      "unitWeightKg": 20,
+      "marketRpPerKg": 7200,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "bale_briquette",
+      "colorHex": "#78350f",
+      "accentHex": "#f59e0b",
+      "eduNoteId": "Bahan bakar padat bersih dari daun & ranting kering sebagai substitusi kayu bakar.",
+      "eduNoteEn": "Clean-burning solid fuel pressed from leaves and twigs replacing firewood."
+    },
+    {
+      "id": "prod_repaired_furniture",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "pallet",
+      "nameId": "Mebel Kayu Rekondisi",
+      "nameEn": "Refurbished Wood Furniture",
+      "tags": [
+        "Reusable",
+        "Organic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 9500,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "pallet_furniture",
+      "colorHex": "#854d0e",
+      "accentHex": "#fde68a",
+      "eduNoteId": "Palet kayu bekas diperkuat ulang jadi rak, meja, atau bangku kafe bernilai tinggi.",
+      "eduNoteEn": "Reclaimed pallet timber refinished into durable tables, shelves, and café benches."
+    },
+    {
+      "id": "prod_wood_pellets",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "bag_25kg",
+      "nameId": "Wood Pellet Biofuel",
+      "nameEn": "Biofuel Wood Pellets",
+      "tags": [
+        "Organic",
+        "Combustible"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 8800,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "bag_wood_pellet",
+      "colorHex": "#a16207",
+      "accentHex": "#fef08a",
+      "eduNoteId": "Komoditas ekspor biomassa co-firing PLTU untuk menekan emisi karbon pembangkit listrik.",
+      "eduNoteEn": "Export-grade biomass pellets co-fired in power plants to cut coal emissions."
+    },
+    {
+      "id": "prod_paper_pulp",
+      "stage": "final",
+      "group": "B",
+      "bagId": "bag_paper_textile",
+      "formFactor": "bale",
+      "nameId": "Pulp Kertas Daur Ulang",
+      "nameEn": "Recycled Paper Pulp",
+      "tags": [
+        "Recyclable",
+        "Organic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 8200,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "bale_pulp",
+      "colorHex": "#d6d3d1",
+      "accentHex": "#a8a29e",
+      "eduNoteId": "Bubur serat kardus hasil hydro-pulper siap dicetak jadi karton kemasan baru.",
+      "eduNoteEn": "Re-pulped cardboard fiber sheeted for new corrugated packaging mills."
+    },
+    {
+      "id": "prod_brown_compost",
+      "stage": "final",
+      "group": "B",
+      "bagId": "bag_paper_textile",
+      "formFactor": "sack",
+      "nameId": "Kompos Coklat Kardus",
+      "nameEn": "Brown Carbon Compost",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 5600,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "sack_brown_compost",
+      "colorHex": "#a16207",
+      "accentHex": "#e7e5e4",
+      "eduNoteId": "Serat selulosa kardus diurai menjadi media tanam gembur kaya karbon.",
+      "eduNoteEn": "Cellulose-rich cardboard fiber decomposed into high-carbon potting mulch."
+    },
+    {
+      "id": "prod_paper_compost",
+      "stage": "final",
+      "group": "B",
+      "bagId": "bag_paper_textile",
+      "formFactor": "sack",
+      "nameId": "Kompos Kertas",
+      "nameEn": "Paper Compost",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 3200,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "sack_paper_compost",
+      "colorHex": "#85583a",
+      "accentHex": "#d6ccc2",
+      "eduNoteId": "Solusi ramah lingkungan untuk kertas bungkus nasi yang berminyak & ditolak pabrik kertas.",
+      "eduNoteEn": "Practical composting pathway for grease-soiled food paper rejected by paper mills."
+    },
+    {
+      "id": "prod_paper_rdf",
+      "stage": "final",
+      "group": "B",
+      "bagId": "bag_paper_textile",
+      "formFactor": "sack",
+      "nameId": "Pelet RDF Kertas",
+      "nameEn": "Paper RDF Pellets",
+      "tags": [
+        "Combustible"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 5800,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "sack_paper_rdf",
+      "colorHex": "#78716c",
+      "accentHex": "#fdba74",
+      "eduNoteId": "Kertas kotor bernilai kalor tinggi dipadatkan sebagai bahan bakar tanur industri.",
+      "eduNoteEn": "Densified soiled paper pellets providing reliable industrial kiln heat."
+    },
+    {
+      "id": "prod_thrift_fashion",
+      "stage": "final",
+      "group": "B",
+      "bagId": "bag_paper_textile",
+      "formFactor": "pallet",
+      "nameId": "Baju Thrift Curated",
+      "nameEn": "Curated Thrift Wear",
+      "tags": [
+        "Reusable"
+      ],
+      "unitWeightKg": 15,
+      "marketRpPerKg": 18500,
+      "buyerTier": "lapak_loak",
+      "meshAssetKey": "pallet_thrift",
+      "colorHex": "#e11d48",
+      "accentHex": "#fecdd3",
+      "eduNoteId": "Ekonomi sirkular fesyen: pakaian layak bersih diperpanjang umurnya dengan margin tertinggi.",
+      "eduNoteEn": "Circular fashion peak: cleaned wearable apparel resold at curated thrift value."
+    },
+    {
+      "id": "prod_woven_mat",
+      "stage": "final",
+      "group": "B",
+      "bagId": "bag_paper_textile",
+      "formFactor": "bale",
+      "nameId": "Keset & Kain Majun",
+      "nameEn": "Woven Mats & Wipers",
+      "tags": [
+        "Reusable",
+        "Synthetic"
+      ],
+      "unitWeightKg": 20,
+      "marketRpPerKg": 6500,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "bale_mat",
+      "colorHex": "#7e22ce",
+      "accentHex": "#e9d5ff",
+      "eduNoteId": "Kain perca dimanfaatkan bengkel & pabrik sebagai majun penyerap oli dan keset.",
+      "eduNoteEn": "Fabric scraps repurposed into industrial oil wipers and braided floor mats."
+    },
+    {
+      "id": "prod_textile_rdf",
+      "stage": "final",
+      "group": "B",
+      "bagId": "bag_paper_textile",
+      "formFactor": "bale",
+      "nameId": "Bahan Bakar RDF Tekstil",
+      "nameEn": "Textile RDF Bale",
+      "tags": [
+        "Combustible",
+        "Synthetic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 5400,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "bale_textile_rdf",
+      "colorHex": "#581c87",
+      "accentHex": "#d8b4fe",
+      "eduNoteId": "Serat sintetis tak layak jahit dikonversi menjadi bahan bakar substitusi industri.",
+      "eduNoteEn": "Non-repairable synthetic textiles densified into industrial substitute fuel."
+    },
+    {
+      "id": "prod_alu_ingot",
+      "stage": "final",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "ingot",
+      "nameId": "Ingot Aluminium Murni",
+      "nameEn": "Pure Aluminum Ingot",
+      "tags": [
+        "Recyclable",
+        "Metallic"
+      ],
+      "unitWeightKg": 20,
+      "marketRpPerKg": 31000,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "ingot_alu",
+      "colorHex": "#cbd5e1",
+      "accentHex": "#f8fafc",
+      "eduNoteId": "Aluminium dapat didaur ulang tanpa batas tanpa kehilangan sifat kekuatannya.",
+      "eduNoteEn": "Aluminum is infinitely recyclable with virtually zero loss in structural quality."
+    },
+    {
+      "id": "prod_steel_ingot",
+      "stage": "final",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "ingot",
+      "nameId": "Ingot Baja",
+      "nameEn": "Recycled Steel Ingot",
+      "tags": [
+        "Recyclable",
+        "Metallic"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 24000,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "ingot_steel",
+      "colorHex": "#475569",
+      "accentHex": "#94a3b8",
+      "eduNoteId": "Peleburan besi tua & kawat ban menjadi ingot baja menekan kebutuhan bijih besi tambang.",
+      "eduNoteEn": "Melting scrap iron and bead wire into steel ingots reduces virgin iron mining."
+    },
+    {
+      "id": "prod_tin_ingot",
+      "stage": "final",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "ingot",
+      "nameId": "Ingot Timah / Kaleng",
+      "nameEn": "Neutralized Tin Ingot",
+      "tags": [
+        "Recyclable",
+        "Metallic"
+      ],
+      "unitWeightKg": 20,
+      "marketRpPerKg": 21000,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "ingot_tin",
+      "colorHex": "#ca8a04",
+      "accentHex": "#fef08a",
+      "eduNoteId": "Logam kaleng aerosol yang telah aman dinetralkan dan dilebur kembali.",
+      "eduNoteEn": "Remelted ingot derived from safely neutralized aerosol steel/tin cans."
+    },
+    {
+      "id": "prod_refill_bottle",
+      "stage": "final",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "crate",
+      "nameId": "Botol Kaca Isi Ulang",
+      "nameEn": "Sterilized Refill Bottles",
+      "tags": [
+        "Reusable",
+        "Recyclable"
+      ],
+      "unitWeightKg": 15,
+      "marketRpPerKg": 14000,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "crate_glass_bottle",
+      "colorHex": "#059669",
+      "accentHex": "#a7f3d0",
+      "eduNoteId": "Penggunaan ulang botol kaca steril menghemat energi peleburan suhu 1.500°C.",
+      "eduNoteEn": "Refillable sterilized glass avoids the massive energy cost of 1,500°C furnaces."
+    },
+    {
+      "id": "prod_glass_cullet",
+      "stage": "final",
+      "group": "D",
+      "bagId": "bag_metal_glass",
+      "formFactor": "sack",
+      "nameId": "Cullet Kaca / Fiberglass",
+      "nameEn": "Glass Cullet",
+      "tags": [
+        "Recyclable"
+      ],
+      "unitWeightKg": 30,
+      "marketRpPerKg": 18500,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "sack_cullet",
+      "colorHex": "#0891b2",
+      "accentHex": "#cffafe",
+      "eduNoteId": "Pecahan kaca halus siap dicampur tungku kaca baru atau produksi serat fiberglass.",
+      "eduNoteEn": "Crushed cullet lowers furnace melting temperatures for new glass and fiberglass."
+    },
+    {
+      "id": "prod_lithium_zinc",
+      "stage": "final",
+      "group": "E",
+      "bagId": "bag_hazmat",
+      "formFactor": "drum",
+      "nameId": "Konsentrat Litium & Seng",
+      "nameEn": "Lithium & Zinc Concentrate",
+      "tags": [
+        "Metallic",
+        "Precious"
+      ],
+      "unitWeightKg": 20,
+      "marketRpPerKg": 68000,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "drum_lithium",
+      "colorHex": "#f59e0b",
+      "accentHex": "#fef3c7",
+      "eduNoteId": "Hasil hidrometalurgi black mass baterai — mineral strategis untuk baterai baru.",
+      "eduNoteEn": "Hydrometallurgical concentrate returning critical lithium & zinc to battery makers."
+    },
+    {
+      "id": "prod_rare_phosphor",
+      "stage": "final",
+      "group": "E",
+      "bagId": "bag_hazmat",
+      "formFactor": "drum",
+      "nameId": "Serbuk Fosfor Netral",
+      "nameEn": "Neutralized Rare Phosphor",
+      "tags": [
+        "Precious"
+      ],
+      "unitWeightKg": 10,
+      "marketRpPerKg": 52000,
+      "buyerTier": "pemda_b3",
+      "meshAssetKey": "drum_phosphor",
+      "colorHex": "#a3e635",
+      "accentHex": "#fef08a",
+      "eduNoteId": "Merkuri telah ditangkap vakum sehingga serbuk logam langka fosfor aman dimanfaatkan.",
+      "eduNoteEn": "Mercury vacuum-captured safely, recovering valuable rare-earth phosphor powder."
+    },
+    {
+      "id": "prod_refurbished_elec",
+      "stage": "final",
+      "group": "E",
+      "bagId": "bag_hazmat",
+      "formFactor": "pallet",
+      "nameId": "Elektronik Servisan",
+      "nameEn": "Refurbished Electronics",
+      "tags": [
+        "Reusable",
+        "Precious"
+      ],
+      "unitWeightKg": 10,
+      "marketRpPerKg": 115000,
+      "buyerTier": "pengepul_besar",
+      "meshAssetKey": "pallet_ewaste",
+      "colorHex": "#4f46e5",
+      "accentHex": "#c7d2fe",
+      "eduNoteId": "Perbaikan elektronik memperpanjang umur pakai dan mencegah jutaan ton limbah beracun.",
+      "eduNoteEn": "Repairing electronics extends device life and keeps heavy metals out of landfills."
+    },
+    {
+      "id": "prod_gold_copper_conc",
+      "stage": "final",
+      "group": "E",
+      "bagId": "bag_hazmat",
+      "formFactor": "drum",
+      "nameId": "Konsentrat Emas & Tembaga",
+      "nameEn": "Gold & Copper Concentrate",
+      "tags": [
+        "Metallic",
+        "Precious"
+      ],
+      "unitWeightKg": 10,
+      "marketRpPerKg": 380000,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "drum_gold_copper",
+      "colorHex": "#eab308",
+      "accentHex": "#fef9c3",
+      "eduNoteId": "Nilai tertinggi di game! Hasil urban mining ekstraksi logam mulia dari PCB e-waste.",
+      "eduNoteEn": "Highest-value commodity in game! Urban-mined precious metals extracted from e-waste PCBs."
+    },
+    {
+      "id": "prod_inert_ash",
+      "stage": "final",
+      "group": "E",
+      "bagId": "bag_hazmat",
+      "formFactor": "sack",
+      "nameId": "Abu Netral (Inert Ash)",
+      "nameEn": "Scrubbed Inert Ash",
+      "tags": [
+        "Hard"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 3500,
+      "buyerTier": "pemda_b3",
+      "meshAssetKey": "sack_ash",
+      "colorHex": "#64748b",
+      "accentHex": "#cbd5e1",
+      "eduNoteId": "Sisa pembakaran B3 suhu >1.000°C yang stabil & bebas patogen; campuran batako.",
+      "eduNoteEn": "Pathogen-free ash from >1,000°C scrubbed incineration; safe aggregate for blocks."
+    },
+    {
+      "id": "prod_nir_pet_grade_a",
+      "stage": "final",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "bale",
+      "nameId": "PET Grade-A Sortasi NIR",
+      "nameEn": "NIR-Sorted Grade-A PET",
+      "tags": [
+        "Recyclable"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 14500,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "bale_nir_pet",
+      "colorHex": "#10b981",
+      "accentHex": "#a7f3d0",
+      "eduNoteId": "Hasil sortasi optik inframerah-dekat AI; kemurnian >99% untuk food-grade rPET.",
+      "eduNoteEn": "Sorted by AI near-infrared optics; >99% purity ready for food-grade rPET."
+    },
+    {
+      "id": "prod_rpet_monomer_virgin",
+      "stage": "final",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "drum",
+      "nameId": "Monomer rPET Enzimatik Virgin",
+      "nameEn": "Virgin-Grade rPET Monomer",
+      "tags": [
+        "Recyclable"
+      ],
+      "unitWeightKg": 25,
+      "marketRpPerKg": 34000,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "drum_rpet_monomer",
+      "colorHex": "#06b6d4",
+      "accentHex": "#cffafe",
+      "eduNoteId": "Hasil depolimerisasi enzim PETase/MHETase; kualitas setara virgin dengan -92% emisi CO₂.",
+      "eduNoteEn": "Output of PETase/MHETase enzymatic recycling; virgin quality with -92% CO₂ footprint."
+    },
+    {
+      "id": "prod_pyrolysis_syncrude",
+      "stage": "final",
+      "group": "C",
+      "bagId": "bag_plastic",
+      "formFactor": "drum",
+      "nameId": "BBM Syncrude Pirolisis",
+      "nameEn": "Pyrolysis Syncrude Fuel",
+      "tags": [
+        "Combustible"
+      ],
+      "unitWeightKg": 20,
+      "marketRpPerKg": 18500,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "drum_syncrude",
+      "colorHex": "#f59e0b",
+      "accentHex": "#fef3c7",
+      "eduNoteId": "Minyak pirolisis katalitik dari sachet & residu plastik sulit daur ulang.",
+      "eduNoteEn": "Catalytic pyrolysis oil recovered from multi-layer sachets and residual plastics."
+    },
+    {
+      "id": "prod_htc_biochar",
+      "stage": "final",
+      "group": "A",
+      "bagId": "bag_organic",
+      "formFactor": "sack",
+      "nameId": "Biochar HTC Permanen",
+      "nameEn": "Permanent HTC Biochar",
+      "tags": [
+        "Organic"
+      ],
+      "unitWeightKg": 20,
+      "marketRpPerKg": 16000,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "sack_biochar",
+      "colorHex": "#1f2937",
+      "accentHex": "#84cc16",
+      "eduNoteId": "Karbon padat penyimpan CO₂ ratusan tahun di tanah + memenuhi syarat Kredit Karbon tCO₂e.",
+      "eduNoteEn": "Stable carbon sequestered in soil for centuries; qualifies for tCO₂e carbon credits."
+    },
+    {
+      "id": "prod_bioleached_metals",
+      "stage": "final",
+      "group": "E",
+      "bagId": "bag_hazmat",
+      "formFactor": "ingot",
+      "nameId": "Logam Kritis Bioleaching",
+      "nameEn": "Bioleached Critical Metals",
+      "tags": [
+        "Metallic",
+        "Precious"
+      ],
+      "unitWeightKg": 10,
+      "marketRpPerKg": 460000,
+      "buyerTier": "pabrik_offtaker",
+      "meshAssetKey": "ingot_bioleached",
+      "colorHex": "#a855f7",
+      "accentHex": "#f3e8ff",
+      "eduNoteId": "Konsentrat emas, tembaga, & kobalt hasil ekstraksi bakteri Acidithiobacillus bebas sianida.",
+      "eduNoteEn": "Cyanide-free gold, copper, and cobalt concentrate extracted by Acidithiobacillus bacteria."
+    }
+  ],
+  "stations": [
+    {
+      "id": "organic_shredder",
+      "clusterId": "organic_biofuel",
+      "tier": 2,
+      "nameId": "Pencacah Organik & Slurry Mixer",
+      "nameEn": "Organic Shredder",
+      "descId": "Mencacah sayur & daun menjadi bubur organik untuk mempercepat kompos, BSF, & biodigester.",
+      "descEn": "Shreds veg scraps and dry leaves into slurry to accelerate composting, BSF, and biogas.",
+      "x": -486,
+      "z": 86,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 100,
+      "outMaxKgLv1": 100,
+      "inMaxKgPerLevel": 40,
+      "outMaxKgPerLevel": 40,
+      "upgradeCostsRp": [
+        18000,
+        42000,
+        95000,
+        210000,
+        460000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#65a30d"
+    },
+    {
+      "id": "rotary_composter",
+      "clusterId": "organic_biofuel",
+      "tier": 2,
+      "nameId": "Drum Komposter Aerobik",
+      "nameEn": "Rotary Composter",
+      "descId": "Mengolah organik, daun, & kertas menjadi kompos curah serta Pupuk Organik Cair (POC).",
+      "descEn": "Aerobically converts organics, leaves, and soiled paper into compost and liquid POC.",
+      "x": -486,
+      "z": 96,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 150,
+      "outMaxKgLv1": 120,
+      "inMaxKgPerLevel": 50,
+      "outMaxKgPerLevel": 45,
+      "upgradeCostsRp": [
+        22000,
+        55000,
+        130000,
+        310000,
+        680000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#22c55e",
+      "legacyMachineId": "composter"
+    },
+    {
+      "id": "bsf_biopond",
+      "clusterId": "organic_biofuel",
+      "tier": 2,
+      "nameId": "Rak Biopond Maggot BSF",
+      "nameEn": "BSF Maggot Farm",
+      "descId": "Biokonversi sampah organik oleh larva Black Soldier Fly menghasilkan larva segar & kasgot.",
+      "descEn": "Bioconverts food scraps via Black Soldier Fly larvae into fresh larvae and frass.",
+      "x": -486,
+      "z": 106,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 150,
+      "outMaxKgLv1": 120,
+      "inMaxKgPerLevel": 50,
+      "outMaxKgPerLevel": 45,
+      "upgradeCostsRp": [
+        32000,
+        75000,
+        175000,
+        390000,
+        840000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#ca8a04"
+    },
+    {
+      "id": "bsf_processor",
+      "clusterId": "organic_biofuel",
+      "tier": 2.5,
+      "nameId": "Oven & Screw Press BSF",
+      "nameEn": "BSF Dryer & Oil Press",
+      "descId": "Mengeringkan larva segar menjadi maggot protein kering & memeras minyak BSF untuk biodiesel.",
+      "descEn": "Dries fresh larvae into protein feed meal and presses lipid oil for biodiesel.",
+      "x": -495,
+      "z": 86,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 80,
+      "outMaxKgLv1": 80,
+      "inMaxKgPerLevel": 30,
+      "outMaxKgPerLevel": 30,
+      "upgradeCostsRp": [
+        55000,
+        125000,
+        280000,
+        620000,
+        1350000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#d97706"
+    },
+    {
+      "id": "anaerobic_biodigester",
+      "clusterId": "organic_biofuel",
+      "tier": 2.5,
+      "nameId": "Biodigester Anaerobik & Scrubber",
+      "nameEn": "Biogas Plant",
+      "descId": "Menangkap gas metana (CH₄) dari slurry organik menjadi Bio-CNG & pupuk digestate.",
+      "descEn": "Captures methane via anaerobic fermentation into purified Bio-CNG and digestate.",
+      "x": -495,
+      "z": 96,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 200,
+      "outMaxKgLv1": 180,
+      "inMaxKgPerLevel": 65,
+      "outMaxKgPerLevel": 60,
+      "upgradeCostsRp": [
+        85000,
+        190000,
+        420000,
+        920000,
+        1950000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#0f766e"
+    },
+    {
+      "id": "biofuel_reactor",
+      "clusterId": "organic_biofuel",
+      "tier": 3,
+      "nameId": "Reaktor Biodiesel B100",
+      "nameEn": "Biodiesel Reactor",
+      "descId": "Transesterifikasi minyak larva BSF menjadi Biodiesel B100 & gliserol industri.",
+      "descEn": "Transesterifies BSF oil into B100 biodiesel and industrial glycerol co-product.",
+      "x": -495,
+      "z": 106,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 80,
+      "outMaxKgLv1": 100,
+      "inMaxKgPerLevel": 30,
+      "outMaxKgPerLevel": 35,
+      "upgradeCostsRp": [
+        120000,
+        270000,
+        600000,
+        1300000,
+        2800000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#047857"
+    },
+    {
+      "id": "biomass_briquette_press",
+      "clusterId": "organic_biofuel",
+      "tier": 2,
+      "nameId": "Mesin Briket & Wood Pellet",
+      "nameEn": "Biomass Briquette Press",
+      "descId": "Memadatkan daun kering & serbuk kayu menjadi briket biomassa atau wood pellet.",
+      "descEn": "Compacts dry leaves and sawdust into biomass briquettes or export wood pellets.",
+      "x": -494,
+      "z": 112,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 100,
+      "outMaxKgLv1": 120,
+      "inMaxKgPerLevel": 35,
+      "outMaxKgPerLevel": 40,
+      "upgradeCostsRp": [
+        36000,
+        82000,
+        185000,
+        410000,
+        890000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#a16207"
+    },
+    {
+      "id": "plastic_washer",
+      "clusterId": "plastic_upcycling",
+      "tier": 2,
+      "nameId": "Mesin Cuci & Lepas Label Plastik",
+      "nameEn": "Label Stripper & Hot Washer",
+      "descId": "Mencuci botol PET kotor, HDPE, & sachet untuk menghapus penalti kotor dan kontaminan.",
+      "descEn": "Hot-washes dirty PET, HDPE, and sachets, removing labels and contamination penalties.",
+      "x": -476,
+      "z": 134,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 60,
+      "outMaxKgLv1": 60,
+      "inMaxKgPerLevel": 25,
+      "outMaxKgPerLevel": 25,
+      "upgradeCostsRp": [
+        18000,
+        45000,
+        110000,
+        260000,
+        580000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#0ea5e9",
+      "legacyMachineId": "washer"
+    },
+    {
+      "id": "hydraulic_baler",
+      "clusterId": "plastic_upcycling",
+      "tier": 2,
+      "nameId": "Mesin Press Bal Kiloan",
+      "nameEn": "Hydraulic Baler Press",
+      "descId": "Memadatkan botol bersih, kardus, & aluminium menjadi Bal 25 kg standar Pengepul Besar.",
+      "descEn": "Compacts clean plastics, cardboard, and cans into standard 25 kg collector bales.",
+      "x": -476,
+      "z": 144,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 100,
+      "outMaxKgLv1": 150,
+      "inMaxKgPerLevel": 40,
+      "outMaxKgPerLevel": 50,
+      "upgradeCostsRp": [
+        35000,
+        80000,
+        185000,
+        420000,
+        920000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#0284c7"
+    },
+    {
+      "id": "plastic_shredder",
+      "clusterId": "plastic_upcycling",
+      "tier": 2,
+      "nameId": "Mesin Cacah & Cuci Gesek",
+      "nameEn": "Rotary Shredder & Friction Washer",
+      "descId": "Mencacah botol/bal PET & HDPE menjadi serpihan (flakes) bersih bebas tutup.",
+      "descEn": "Shreds clean or baled PET/HDPE into washed, cap-free industrial flakes.",
+      "x": -476,
+      "z": 154,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 100,
+      "outMaxKgLv1": 100,
+      "inMaxKgPerLevel": 40,
+      "outMaxKgPerLevel": 40,
+      "upgradeCostsRp": [
+        48000,
+        110000,
+        250000,
+        560000,
+        1220000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#0369a1"
+    },
+    {
+      "id": "plastic_extruder",
+      "clusterId": "plastic_upcycling",
+      "tier": 2.5,
+      "nameId": "Mesin Ekstrusi & Peletisasi",
+      "nameEn": "Extruder & Pelletizer",
+      "descId": "Melebur flakes PET & HDPE menjadi bijih plastik / pelet siap cetak pabrik.",
+      "descEn": "Extrudes clean PET and HDPE flakes into factory-ready recycled pellets.",
+      "x": -485,
+      "z": 134,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 120,
+      "outMaxKgLv1": 150,
+      "inMaxKgPerLevel": 45,
+      "outMaxKgPerLevel": 55,
+      "upgradeCostsRp": [
+        95000,
+        215000,
+        480000,
+        1050000,
+        2250000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#1d4ed8"
+    },
+    {
+      "id": "rdf_thermal_press",
+      "clusterId": "plastic_upcycling",
+      "tier": 2,
+      "nameId": "Press Termal RDF & Paving",
+      "nameEn": "Thermal RDF & Paving Press",
+      "descId": "Mengolah sachet bersih, kertas kotor, & perca menjadi briket RDF atau paving block.",
+      "descEn": "Presses clean sachets, soiled paper, and scraps into RDF fuel or paving blocks.",
+      "x": -485,
+      "z": 144,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "modes": [
+        "rdf",
+        "paving"
+      ],
+      "inMaxKgLv1": 80,
+      "outMaxKgLv1": 100,
+      "inMaxKgPerLevel": 30,
+      "outMaxKgPerLevel": 40,
+      "upgradeCostsRp": [
+        65000,
+        150000,
+        340000,
+        750000,
+        1650000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#8b5cf6",
+      "legacyMachineId": "press_rdf"
+    },
+    {
+      "id": "styrofoam_densifier",
+      "clusterId": "plastic_upcycling",
+      "tier": 2.5,
+      "nameId": "Pelebur & Densifier Styrofoam",
+      "nameEn": "EPS Thermal Densifier",
+      "descId": "Kompaksi termal aman tanpa pembakaran terbuka untuk mengubah EPS jadi ingot PS.",
+      "descEn": "Safe non-burning thermal compaction turning waste EPS foam into PS ingots.",
+      "x": -485,
+      "z": 154,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 40,
+      "outMaxKgLv1": 60,
+      "inMaxKgPerLevel": 20,
+      "outMaxKgPerLevel": 25,
+      "upgradeCostsRp": [
+        72000,
+        165000,
+        370000,
+        820000,
+        1780000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#64748b"
+    },
+    {
+      "id": "textile_washer",
+      "clusterId": "paper_textile",
+      "tier": 2,
+      "nameId": "Mesin Cuci Tekstil Industri",
+      "nameEn": "Industrial Textile Washer",
+      "descId": "Mencuci pakaian bekas layak agar bernilai puncak di meja kurasi Thrift.",
+      "descEn": "Launders wearable clothes so they command peak curated Thrift pricing.",
+      "x": -468,
+      "z": 184,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 80,
+      "outMaxKgLv1": 80,
+      "inMaxKgPerLevel": 30,
+      "outMaxKgPerLevel": 30,
+      "upgradeCostsRp": [
+        28000,
+        65000,
+        145000,
+        320000,
+        700000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#f472b6"
+    },
+    {
+      "id": "paper_pulper",
+      "clusterId": "paper_textile",
+      "tier": 2.5,
+      "nameId": "Hydro-Pulper Kertas",
+      "nameEn": "Paper Hydro-Pulper",
+      "descId": "Mengurai kardus lepas atau bal kardus menjadi bubur serat pulp daur ulang.",
+      "descEn": "Pulps loose or baled cardboard into clean recycled paper fiber bales.",
+      "x": -468,
+      "z": 194,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 120,
+      "outMaxKgLv1": 120,
+      "inMaxKgPerLevel": 40,
+      "outMaxKgPerLevel": 40,
+      "upgradeCostsRp": [
+        58000,
+        130000,
+        295000,
+        650000,
+        1420000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#d4a373"
+    },
+    {
+      "id": "thrift_repair",
+      "clusterId": "paper_textile",
+      "tier": 2,
+      "nameId": "Lapak Thrift & Meja Servis",
+      "nameEn": "Thrift & Repair Bench",
+      "descId": "Rekondisi pakaian, perca, kayu, ember HDPE, ban bekas, & elektronik layak pakai.",
+      "descEn": "Refurbishes clothes, fabric, wood, HDPE buckets, tires, and repairable electronics.",
+      "x": -480,
+      "z": 192,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 60,
+      "outMaxKgLv1": 80,
+      "inMaxKgPerLevel": 25,
+      "outMaxKgPerLevel": 30,
+      "upgradeCostsRp": [
+        35000,
+        80000,
+        185000,
+        420000,
+        920000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#ec4899",
+      "legacyMachineId": "thrift"
+    },
+    {
+      "id": "heavy_crusher",
+      "clusterId": "metal_glass",
+      "tier": 2,
+      "nameId": "Heavy Jaw Crusher",
+      "nameEn": "Heavy Crusher",
+      "descId": "Menghancurkan tulang, kayu, ban bekas (+kawat baja), besi tua, & beling.",
+      "descEn": "Crushes bones, wood, tires (+steel wire), scrap iron, and glass shards.",
+      "x": -454,
+      "z": 228,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 150,
+      "outMaxKgLv1": 150,
+      "inMaxKgPerLevel": 50,
+      "outMaxKgPerLevel": 50,
+      "upgradeCostsRp": [
+        42000,
+        95000,
+        220000,
+        480000,
+        1050000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#f97316",
+      "legacyMachineId": "crusher"
+    },
+    {
+      "id": "induction_smelter",
+      "clusterId": "metal_glass",
+      "tier": 2.5,
+      "nameId": "Tungku Smelter Induksi",
+      "nameEn": "Electric Induction Smelter",
+      "descId": "Melebur aluminium, besi serpihan, kawat baja, & kaleng netral menjadi ingot murni.",
+      "descEn": "Melts aluminum, shredded iron, tire bead wire, and tin scrap into pure ingots.",
+      "x": -454,
+      "z": 238,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 150,
+      "outMaxKgLv1": 150,
+      "inMaxKgPerLevel": 50,
+      "outMaxKgPerLevel": 50,
+      "upgradeCostsRp": [
+        110000,
+        250000,
+        560000,
+        1250000,
+        2700000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#dc2626"
+    },
+    {
+      "id": "glass_sterilizer",
+      "clusterId": "metal_glass",
+      "tier": 2,
+      "nameId": "Mesin Sterilisasi Botol Kaca",
+      "nameEn": "Glass Bottle Sterilizer",
+      "descId": "Mencuci suhu tinggi & inspeksi retak botol kaca utuh untuk pasar isi ulang.",
+      "descEn": "High-heat washes and inspects intact glass bottles for premium refill markets.",
+      "x": -466,
+      "z": 236,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 80,
+      "outMaxKgLv1": 80,
+      "inMaxKgPerLevel": 30,
+      "outMaxKgPerLevel": 30,
+      "upgradeCostsRp": [
+        34000,
+        78000,
+        175000,
+        390000,
+        850000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#059669"
+    },
+    {
+      "id": "hazmat_neutralizer",
+      "clusterId": "hazmat_ewaste",
+      "tier": 2.5,
+      "nameId": "Ruang Netralisasi B3",
+      "nameEn": "Hazmat Neutralizer Chamber",
+      "descId": "Menetralkan kaleng aerosol, baterai bekas (black mass), & uap merkuri lampu neon.",
+      "descEn": "Safely neutralizes aerosol cans, batteries (black mass), and mercury fluorescent tubes.",
+      "x": -434,
+      "z": 274,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 50,
+      "outMaxKgLv1": 60,
+      "inMaxKgPerLevel": 20,
+      "outMaxKgPerLevel": 25,
+      "upgradeCostsRp": [
+        130000,
+        290000,
+        640000,
+        1400000,
+        3000000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#eab308"
+    },
+    {
+      "id": "ewaste_extractor",
+      "clusterId": "hazmat_ewaste",
+      "tier": 3,
+      "nameId": "Lab Bongkar E-Waste & Ekstraksi",
+      "nameEn": "E-Waste Recovery Lab",
+      "descId": "Urban mining PCB elektronik & hidrometalurgi black mass baterai bernilai puncak.",
+      "descEn": "Urban-mines e-waste PCBs and refines battery black mass for precious metals.",
+      "x": -434,
+      "z": 284,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 40,
+      "outMaxKgLv1": 50,
+      "inMaxKgPerLevel": 15,
+      "outMaxKgPerLevel": 20,
+      "upgradeCostsRp": [
+        220000,
+        480000,
+        1050000,
+        2250000,
+        4800000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#6366f1"
+    },
+    {
+      "id": "rotary_incinerator",
+      "clusterId": "hazmat_ewaste",
+      "tier": 3,
+      "nameId": "Insinerator Rotary + Scrubber",
+      "nameEn": "High-Heat Incinerator",
+      "descId": "Membakar residu medis/popok >1.000°C dengan scrubber & subsidi retribusi Pemda.",
+      "descEn": "Destroys medical/diaper waste at >1,000°C with scrubber and municipal subsidy.",
+      "x": -446,
+      "z": 282,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 80,
+      "outMaxKgLv1": 60,
+      "inMaxKgPerLevel": 30,
+      "outMaxKgPerLevel": 25,
+      "upgradeCostsRp": [
+        185000,
+        410000,
+        900000,
+        1950000,
+        4200000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#be123c"
+    },
+    {
+      "id": "nir_optical_table",
+      "clusterId": "green_tech_lab",
+      "tier": 2.5,
+      "nameId": "Meja Sortasi Optik NIR AI",
+      "nameEn": "NIR Optical AI Sorting Table",
+      "descId": "Memindai spektrum inframerah-dekat untuk memisahkan polimer PET Grade-A secara presisi dengan susut minimal.",
+      "descEn": "Near-infrared AI vision sorts Grade-A PET polymer cleanly with minimal yield loss.",
+      "x": -396,
+      "z": 316,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 80,
+      "outMaxKgLv1": 80,
+      "inMaxKgPerLevel": 30,
+      "outMaxKgPerLevel": 30,
+      "upgradeCostsRp": [
+        180000,
+        260000,
+        380000,
+        540000,
+        760000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#10b981"
+    },
+    {
+      "id": "petase_bioreactor",
+      "clusterId": "green_tech_lab",
+      "tier": 2.5,
+      "nameId": "Bioreaktor Enzim PETase",
+      "nameEn": "PETase/MHETase Bioreactor",
+      "descId": "Depolimerisasi enzimatik rPET kualitas virgin (-92% CO₂ dibanding PET fosil baru).",
+      "descEn": "Enzymatic depolymerization into virgin-grade rPET monomer (-92% CO₂ vs fossil PET).",
+      "x": -396,
+      "z": 326,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 75,
+      "outMaxKgLv1": 75,
+      "inMaxKgPerLevel": 25,
+      "outMaxKgPerLevel": 25,
+      "upgradeCostsRp": [
+        280000,
+        420000,
+        620000,
+        880000,
+        1200000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#06b6d4"
+    },
+    {
+      "id": "catalytic_pyrolysis",
+      "clusterId": "green_tech_lab",
+      "tier": 2.5,
+      "nameId": "Reaktor Pirolisis Katalitik",
+      "nameEn": "Catalytic Pyrolysis Reactor",
+      "descId": "Mengolah sachet/residu plastik menjadi BBM Syncrude. Wajib mode scrubber agar bebas emisi sulfur!",
+      "descEn": "Converts residual plastics into syncrude fuel. Enable scrubber mode to prevent sulfur penalty!",
+      "x": -396,
+      "z": 336,
+      "facingYaw": 1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "modes": [
+        "pyrolysis_scrubbed",
+        "pyrolysis_raw"
+      ],
+      "inMaxKgLv1": 90,
+      "outMaxKgLv1": 90,
+      "inMaxKgPerLevel": 30,
+      "outMaxKgPerLevel": 30,
+      "upgradeCostsRp": [
+        240000,
+        360000,
+        520000,
+        740000,
+        1050000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#f59e0b"
+    },
+    {
+      "id": "htc_biochar_reactor",
+      "clusterId": "green_tech_lab",
+      "tier": 2.5,
+      "nameId": "Reaktor HTC Biochar",
+      "nameEn": "HTC Biochar Reactor",
+      "descId": "Karbonisasi hidrotermal biomassa basah menjadi biochar permanen + Kredit Karbon tCO₂e.",
+      "descEn": "Hydrothermal carbonization turns wet biomass into permanent biochar + tCO₂e carbon credits.",
+      "x": -380,
+      "z": 320,
+      "facingYaw": -1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 100,
+      "outMaxKgLv1": 100,
+      "inMaxKgPerLevel": 35,
+      "outMaxKgPerLevel": 35,
+      "upgradeCostsRp": [
+        220000,
+        330000,
+        480000,
+        680000,
+        950000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#84cc16"
+    },
+    {
+      "id": "bioleaching_lab",
+      "clusterId": "green_tech_lab",
+      "tier": 2.5,
+      "nameId": "Lab Bioleaching Urban Mining",
+      "nameEn": "Bioleaching Urban Mining Lab",
+      "descId": "Ekstraksi logam kritis (emas/tembaga/kobalt) dari e-waste & baterai dengan bakteri Acidithiobacillus.",
+      "descEn": "Eco-friendly extraction of critical metals from e-waste/batteries via Acidithiobacillus bacteria.",
+      "x": -380,
+      "z": 332,
+      "facingYaw": -1.5707963267948966,
+      "inboundAnchor": {
+        "x": -2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "outboundAnchor": {
+        "x": 2.2,
+        "y": 0,
+        "z": 2.8
+      },
+      "inMaxKgLv1": 60,
+      "outMaxKgLv1": 60,
+      "inMaxKgPerLevel": 20,
+      "outMaxKgPerLevel": 20,
+      "upgradeCostsRp": [
+        320000,
+        480000,
+        700000,
+        980000,
+        1350000
+      ],
+      "maxLevel": 5,
+      "accentHex": "#a855f7"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "rec_pet_wash_dirty",
+      "stationId": "plastic_washer",
+      "inputs": [
+        {
+          "materialId": "plastic_pet_dirty",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_pet_washed",
+          "kg": 4.25
+        }
+      ],
+      "baseDurationSec": 5,
+      "energyKwhPerBatch": 0.4,
+      "eduProcessSummaryId": "Lepas label, cuci air hangat & bilas membuang ~15% lumpur dan tutup beda jenis.",
+      "eduProcessSummaryEn": "Label stripping & hot wash removes ~15% dirt, labels, and mixed caps."
+    },
+    {
+      "id": "rec_pet_wash_clear",
+      "stationId": "plastic_washer",
+      "inputs": [
+        {
+          "materialId": "plastic_pet_clear",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_pet_washed",
+          "kg": 4.8
+        }
+      ],
+      "baseDurationSec": 4,
+      "energyKwhPerBatch": 0.3,
+      "eduProcessSummaryId": "Sterilisasi ringan botol PET bening dengan penyusutan hanya ~4%.",
+      "eduProcessSummaryEn": "Light rinse sterilization of clear PET bottles with minimal ~4% loss."
+    },
+    {
+      "id": "rec_pet_bale_washed",
+      "stationId": "hydraulic_baler",
+      "inputs": [
+        {
+          "materialId": "mat_pet_washed",
+          "kg": 25
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_pet_bale",
+          "kg": 25
+        }
+      ],
+      "baseDurationSec": 6,
+      "energyKwhPerBatch": 0.5,
+      "eduProcessSummaryId": "Press hidrolik memadatkan 25 kg botol bersih menjadi 1 Bal standar Pengepul Besar.",
+      "eduProcessSummaryEn": "Hydraulic press compacts 25 kg washed bottles into 1 standard collector bale."
+    },
+    {
+      "id": "rec_pet_bale_clear",
+      "stationId": "hydraulic_baler",
+      "inputs": [
+        {
+          "materialId": "plastic_pet_clear",
+          "kg": 25
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_pet_bale",
+          "kg": 25
+        }
+      ],
+      "baseDurationSec": 6,
+      "energyKwhPerBatch": 0.5,
+      "eduProcessSummaryId": "Botol PET bening yang sudah bersih langsung dipress menjadi bal 25 kg.",
+      "eduProcessSummaryEn": "Clean clear PET bottles pressed directly into 25 kg bales."
+    },
+    {
+      "id": "rec_pet_shred_washed",
+      "stationId": "plastic_shredder",
+      "inputs": [
+        {
+          "materialId": "mat_pet_washed",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_pet_flakes",
+          "kg": 9.4
+        }
+      ],
+      "baseDurationSec": 7,
+      "energyKwhPerBatch": 1,
+      "eduProcessSummaryId": "Pencacahan rotari, pemisah float-sink & friction wash menghasilkan flakes rPET.",
+      "eduProcessSummaryEn": "Rotary shredding, float-sink separation & friction washing produce rPET flakes."
+    },
+    {
+      "id": "rec_pet_shred_bale",
+      "stationId": "plastic_shredder",
+      "inputs": [
+        {
+          "materialId": "mat_pet_bale",
+          "kg": 25
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_pet_flakes",
+          "kg": 23.5
+        }
+      ],
+      "baseDurationSec": 12,
+      "energyKwhPerBatch": 2,
+      "eduProcessSummaryId": "Membongkar 1 bal PET 25 kg langsung menjadi Jumbo Sack serpih rPET.",
+      "eduProcessSummaryEn": "Processes a full 25 kg PET bale into washed rPET flakes."
+    },
+    {
+      "id": "rec_pet_extrude",
+      "stationId": "plastic_extruder",
+      "inputs": [
+        {
+          "materialId": "mat_pet_flakes",
+          "kg": 20
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_pet_pellets",
+          "kg": 19
+        }
+      ],
+      "baseDurationSec": 9,
+      "energyKwhPerBatch": 2.4,
+      "eduProcessSummaryId": "Ekstrusi 260–280°C + filtrasi lelehan mengubah flakes menjadi bijih plastik rPET.",
+      "eduProcessSummaryEn": "260–280°C extrusion and melt filtration turns flakes into rPET pellets."
+    },
+    {
+      "id": "rec_hdpe_reuse",
+      "stationId": "thrift_repair",
+      "inputs": [
+        {
+          "materialId": "plastic_hdpe",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_patched_bucket",
+          "kg": 4.75
+        }
+      ],
+      "baseDurationSec": 5,
+      "energyKwhPerBatch": 0.1,
+      "eduProcessSummaryId": "Menambal & membersihkan ember HDPE layak pakai tanpa energi peleburan.",
+      "eduProcessSummaryEn": "Patching and cleaning intact HDPE buckets avoids melting energy."
+    },
+    {
+      "id": "rec_hdpe_wash",
+      "stationId": "plastic_washer",
+      "inputs": [
+        {
+          "materialId": "plastic_hdpe",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_hdpe_washed",
+          "kg": 4.5
+        }
+      ],
+      "baseDurationSec": 5,
+      "energyKwhPerBatch": 0.4,
+      "eduProcessSummaryId": "Cuci serpih ember/jeriken keras HDPE dari residu sabun dan tanah.",
+      "eduProcessSummaryEn": "Washes rigid HDPE bucket and jerrycan scrap free of residue."
+    },
+    {
+      "id": "rec_hdpe_bale",
+      "stationId": "hydraulic_baler",
+      "inputs": [
+        {
+          "materialId": "mat_hdpe_washed",
+          "kg": 25
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_hdpe_bale",
+          "kg": 25
+        }
+      ],
+      "baseDurationSec": 6,
+      "energyKwhPerBatch": 0.5,
+      "eduProcessSummaryId": "Memadatkan plastik HDPE bersih menjadi bal 25 kg standar industri.",
+      "eduProcessSummaryEn": "Compacts clean HDPE scrap into 25 kg industrial bales."
+    },
+    {
+      "id": "rec_hdpe_shred_washed",
+      "stationId": "plastic_shredder",
+      "inputs": [
+        {
+          "materialId": "mat_hdpe_washed",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_hdpe_flakes",
+          "kg": 9.3
+        }
+      ],
+      "baseDurationSec": 7,
+      "energyKwhPerBatch": 1.1,
+      "eduProcessSummaryId": "Pencacahan keras menghasilkan flakes HDPE seragam siap ekstrusi.",
+      "eduProcessSummaryEn": "Heavy shredding yields uniform HDPE flakes ready for extrusion."
+    },
+    {
+      "id": "rec_hdpe_shred_bale",
+      "stationId": "plastic_shredder",
+      "inputs": [
+        {
+          "materialId": "mat_hdpe_bale",
+          "kg": 25
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_hdpe_flakes",
+          "kg": 23.25
+        }
+      ],
+      "baseDurationSec": 12,
+      "energyKwhPerBatch": 2.2,
+      "eduProcessSummaryId": "Mencacah 1 bal HDPE 25 kg menjadi serpih kering berkualitas.",
+      "eduProcessSummaryEn": "Shreds one 25 kg HDPE bale into dry flakes."
+    },
+    {
+      "id": "rec_hdpe_extrude",
+      "stationId": "plastic_extruder",
+      "inputs": [
+        {
+          "materialId": "mat_hdpe_flakes",
+          "kg": 20
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_hdpe_pellets",
+          "kg": 19
+        }
+      ],
+      "baseDurationSec": 9,
+      "energyKwhPerBatch": 2.4,
+      "eduProcessSummaryId": "Peleburan dan pemotongan pelet HDPE untuk pipa dan kontainer daur ulang.",
+      "eduProcessSummaryEn": "Melts and pelletizes HDPE flakes for pipes and molded containers."
+    },
+    {
+      "id": "rec_sachet_wash",
+      "stationId": "plastic_washer",
+      "inputs": [
+        {
+          "materialId": "plastic_sachet",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_sachet_clean",
+          "kg": 4
+        }
+      ],
+      "baseDurationSec": 5,
+      "energyKwhPerBatch": 0.4,
+      "eduProcessSummaryId": "Membilas sisa kopi/bumbu dari kemasan multilayer (-20% kotoran).",
+      "eduProcessSummaryEn": "Rinses coffee and food residues from multilayer sachets (-20% mass)."
+    },
+    {
+      "id": "rec_sachet_rdf",
+      "stationId": "rdf_thermal_press",
+      "mode": "rdf",
+      "inputs": [
+        {
+          "materialId": "mat_sachet_clean",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_rdf_briquette",
+          "kg": 9
+        }
+      ],
+      "baseDurationSec": 6,
+      "energyKwhPerBatch": 1.2,
+      "eduProcessSummaryId": "Press termal memadatkan multilayer jadi briket RDF bahan bakar tanur semen.",
+      "eduProcessSummaryEn": "Thermal pressing turns sachets into RDF briquettes for cement kilns."
+    },
+    {
+      "id": "rec_sachet_paving",
+      "stationId": "rdf_thermal_press",
+      "mode": "paving",
+      "inputs": [
+        {
+          "materialId": "mat_sachet_clean",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_plastic_paving",
+          "kg": 9.5
+        }
+      ],
+      "baseDurationSec": 7,
+      "energyKwhPerBatch": 1.4,
+      "eduProcessSummaryId": "Pelelehan terkontrol sachet menghasilkan paving block plastik tahan air.",
+      "eduProcessSummaryEn": "Controlled molding converts sachets into durable plastic paving blocks."
+    },
+    {
+      "id": "rec_styrofoam_densify",
+      "stationId": "styrofoam_densifier",
+      "inputs": [
+        {
+          "materialId": "plastic_styrofoam",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_ps_ingot",
+          "kg": 4.6
+        }
+      ],
+      "baseDurationSec": 7,
+      "energyKwhPerBatch": 1.1,
+      "eduProcessSummaryId": "Kompaksi termal non-bakar mengurangi volume EPS ~90% menjadi ingot PS.",
+      "eduProcessSummaryEn": "Safe non-burning compaction shrinks EPS foam ~90% into solid PS ingots."
+    },
+    {
+      "id": "rec_tire_thrift",
+      "stationId": "thrift_repair",
+      "inputs": [
+        {
+          "materialId": "plastic_tire",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_tire_planter",
+          "kg": 4.75
+        }
+      ],
+      "baseDurationSec": 8,
+      "energyKwhPerBatch": 0.1,
+      "eduProcessSummaryId": "Pemotongan & pengecatan ban bekas jadi pot & kursi taman tahan cuaca.",
+      "eduProcessSummaryEn": "Upcycles discarded tires into weatherproof garden planters and seating."
+    },
+    {
+      "id": "rec_tire_crumb",
+      "stationId": "heavy_crusher",
+      "inputs": [
+        {
+          "materialId": "plastic_tire",
+          "kg": 15
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_rubber_crumb",
+          "kg": 12.75
+        },
+        {
+          "materialId": "mat_steel_wire",
+          "kg": 1.5,
+          "isByproduct": true
+        }
+      ],
+      "baseDurationSec": 8,
+      "energyKwhPerBatch": 1.8,
+      "eduProcessSummaryId": "Mencacah ban bekas & memisahkan kawat baja sampingan (10%) dari crumb rubber (85%).",
+      "eduProcessSummaryEn": "Shreds tires and recovers 10% steel bead wire alongside 85% crumb rubber."
+    },
+    {
+      "id": "rec_veg_shred",
+      "stationId": "organic_shredder",
+      "inputs": [
+        {
+          "materialId": "organic_veg",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_organic_chopped",
+          "kg": 9.8
+        }
+      ],
+      "baseDurationSec": 4,
+      "energyKwhPerBatch": 0.5,
+      "eduProcessSummaryId": "Pencacahan memperluas permukaan mikroba agar kompos, BSF & biodigester lebih cepat.",
+      "eduProcessSummaryEn": "Shredding increases surface area to accelerate compost, BSF, and biogas reactors."
+    },
+    {
+      "id": "rec_leaves_shred",
+      "stationId": "organic_shredder",
+      "inputs": [
+        {
+          "materialId": "organic_leaves",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_organic_chopped",
+          "kg": 9.5
+        }
+      ],
+      "baseDurationSec": 4,
+      "energyKwhPerBatch": 0.4,
+      "eduProcessSummaryId": "Daun & ranting dicacah halus agar mudah dicampur atau dipress menjadi briket.",
+      "eduProcessSummaryEn": "Dry leaves and twigs chipped finely for composting or briquetting."
+    },
+    {
+      "id": "rec_compost_chopped",
+      "stationId": "rotary_composter",
+      "mode": "compost",
+      "inputs": [
+        {
+          "materialId": "mat_organic_chopped",
+          "kg": 20
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_basic_compost",
+          "kg": 7
+        },
+        {
+          "materialId": "prod_poc_liquid",
+          "kg": 3,
+          "isByproduct": true
+        }
+      ],
+      "baseDurationSec": 8,
+      "energyKwhPerBatch": 0.6,
+      "environmentScoreDelta": 0.5,
+      "eduProcessSummaryId": "Fermentasi aerob drum menghasilkan 35% kompos padat + 15% Pupuk Organik Cair.",
+      "eduProcessSummaryEn": "Aerobic rotary fermentation yields 35% bulk compost plus 15% liquid POC."
+    },
+    {
+      "id": "rec_compost_raw_veg",
+      "stationId": "rotary_composter",
+      "mode": "compost",
+      "inputs": [
+        {
+          "materialId": "organic_veg",
+          "kg": 20
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_basic_compost",
+          "kg": 7
+        },
+        {
+          "materialId": "prod_poc_liquid",
+          "kg": 3,
+          "isByproduct": true
+        }
+      ],
+      "baseDurationSec": 10,
+      "energyKwhPerBatch": 0.7,
+      "environmentScoreDelta": 0.5,
+      "eduProcessSummaryId": "Pengomposan langsung sayur/buah menghasilkan kompos dan POC (lebih lama dari cacahan).",
+      "eduProcessSummaryEn": "Direct composting of unshredded scraps yields compost and liquid POC."
+    },
+    {
+      "id": "rec_bsf_biopond_chopped",
+      "stationId": "bsf_biopond",
+      "inputs": [
+        {
+          "materialId": "mat_organic_chopped",
+          "kg": 20
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_fresh_larvae",
+          "kg": 5.6
+        },
+        {
+          "materialId": "prod_kasgot",
+          "kg": 5,
+          "isByproduct": true
+        }
+      ],
+      "baseDurationSec": 10,
+      "energyKwhPerBatch": 0.4,
+      "environmentScoreDelta": 0.8,
+      "eduProcessSummaryId": "Larva BSF melahap bubur organik menjadi 28% larva segar + 25% pupuk kasgot.",
+      "eduProcessSummaryEn": "BSF larvae bioconvert organic slurry into 28% fresh larvae plus 25% frass."
+    },
+    {
+      "id": "rec_bsf_biopond_raw",
+      "stationId": "bsf_biopond",
+      "inputs": [
+        {
+          "materialId": "organic_veg",
+          "kg": 20
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_fresh_larvae",
+          "kg": 5.6
+        },
+        {
+          "materialId": "prod_kasgot",
+          "kg": 5,
+          "isByproduct": true
+        }
+      ],
+      "baseDurationSec": 12,
+      "energyKwhPerBatch": 0.4,
+      "environmentScoreDelta": 0.8,
+      "eduProcessSummaryId": "Biokonversi langsung sayur mentah oleh maggot BSF menghasilkan larva & kasgot.",
+      "eduProcessSummaryEn": "Direct BSF larval feeding converts raw veg scraps into larvae and frass."
+    },
+    {
+      "id": "rec_bsf_process",
+      "stationId": "bsf_processor",
+      "inputs": [
+        {
+          "materialId": "mat_fresh_larvae",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_dried_maggot",
+          "kg": 4.3
+        },
+        {
+          "materialId": "mat_bsf_oil",
+          "kg": 1.5,
+          "isByproduct": true
+        }
+      ],
+      "baseDurationSec": 7,
+      "energyKwhPerBatch": 1.5,
+      "eduProcessSummaryId": "Oven & screw press memisahkan maggot kering protein tinggi dan minyak BSF.",
+      "eduProcessSummaryEn": "Drying & screw pressing separates high-protein dried maggots and BSF oil."
+    },
+    {
+      "id": "rec_biodigester_chopped",
+      "stationId": "anaerobic_biodigester",
+      "inputs": [
+        {
+          "materialId": "mat_organic_chopped",
+          "kg": 30
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_biocng",
+          "kg": 5.4
+        },
+        {
+          "materialId": "prod_digestate",
+          "kg": 12,
+          "isByproduct": true
+        }
+      ],
+      "baseDurationSec": 12,
+      "energyKwhPerBatch": -3.5,
+      "environmentScoreDelta": 1.5,
+      "eduProcessSummaryId": "Fermentasi anaerob menangkap metana (Bio-CNG) + pupuk digestate ramah lingkungan.",
+      "eduProcessSummaryEn": "Anaerobic digestion captures methane as Bio-CNG plus clean digestate fertilizer."
+    },
+    {
+      "id": "rec_biodigester_raw",
+      "stationId": "anaerobic_biodigester",
+      "inputs": [
+        {
+          "materialId": "organic_veg",
+          "kg": 30
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_biocng",
+          "kg": 5.4
+        },
+        {
+          "materialId": "prod_digestate",
+          "kg": 12,
+          "isByproduct": true
+        }
+      ],
+      "baseDurationSec": 14,
+      "energyKwhPerBatch": -3.2,
+      "environmentScoreDelta": 1.5,
+      "eduProcessSummaryId": "Biodigester menerima organik mentah menghasilkan tabung Bio-CNG & digestate.",
+      "eduProcessSummaryEn": "Raw organics anaerobically digested into Bio-CNG cylinders and digestate."
+    },
+    {
+      "id": "rec_biodiesel_b100",
+      "stationId": "biofuel_reactor",
+      "inputs": [
+        {
+          "materialId": "mat_bsf_oil",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_biodiesel",
+          "kg": 9
+        },
+        {
+          "materialId": "prod_glycerol",
+          "kg": 1,
+          "isByproduct": true
+        }
+      ],
+      "baseDurationSec": 10,
+      "energyKwhPerBatch": 1.8,
+      "environmentScoreDelta": 1,
+      "eduProcessSummaryId": "Transesterifikasi mengubah minyak larva BSF menjadi Biodiesel B100 & gliserol.",
+      "eduProcessSummaryEn": "Transesterification refines BSF oil into B100 biodiesel and glycerol."
+    },
+    {
+      "id": "rec_bone_meal",
+      "stationId": "heavy_crusher",
+      "inputs": [
+        {
+          "materialId": "organic_bone",
+          "kg": 15
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_bone_meal",
+          "kg": 13.2
+        }
+      ],
+      "baseDurationSec": 6,
+      "energyKwhPerBatch": 1.2,
+      "eduProcessSummaryId": "Penghancuran berat menggiling tulang & cangkang jadi tepung kalsium.",
+      "eduProcessSummaryEn": "Heavy jaw crushing mills bones and hard shells into calcium bone meal."
+    },
+    {
+      "id": "rec_leaves_compost",
+      "stationId": "rotary_composter",
+      "mode": "compost",
+      "inputs": [
+        {
+          "materialId": "organic_leaves",
+          "kg": 20
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_carbon_compost",
+          "kg": 9
+        }
+      ],
+      "baseDurationSec": 8,
+      "energyKwhPerBatch": 0.5,
+      "eduProcessSummaryId": "Pengomposan daun kering kaya karbon sebagai mulsa tanah alami.",
+      "eduProcessSummaryEn": "Dry leaves composted into carbon-rich agricultural humus mulch."
+    },
+    {
+      "id": "rec_leaves_briquette",
+      "stationId": "biomass_briquette_press",
+      "inputs": [
+        {
+          "materialId": "organic_leaves",
+          "kg": 15
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_biomass_briquette",
+          "kg": 9.75
+        }
+      ],
+      "baseDurationSec": 6,
+      "energyKwhPerBatch": 0.9,
+      "eduProcessSummaryId": "Memadatkan daun & ranting kering menjadi briket biomassa pengganti kayu bakar.",
+      "eduProcessSummaryEn": "Compacts dry leaves into high-density biomass fuel briquettes."
+    },
+    {
+      "id": "rec_wood_thrift",
+      "stationId": "thrift_repair",
+      "inputs": [
+        {
+          "materialId": "organic_wood",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_repaired_furniture",
+          "kg": 4.5
+        }
+      ],
+      "baseDurationSec": 9,
+      "energyKwhPerBatch": 0.2,
+      "eduProcessSummaryId": "Rekondisi palet & kayu layak pakai menjadi mebel fungsional.",
+      "eduProcessSummaryEn": "Reclaims discarded pallets into refurbished wooden furniture."
+    },
+    {
+      "id": "rec_wood_sawdust",
+      "stationId": "heavy_crusher",
+      "inputs": [
+        {
+          "materialId": "organic_wood",
+          "kg": 15
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_sawdust",
+          "kg": 13.8
+        }
+      ],
+      "baseDurationSec": 6,
+      "energyKwhPerBatch": 1.2,
+      "eduProcessSummaryId": "Menggiling kayu rusak menjadi serbuk kayu industri siap press pellet.",
+      "eduProcessSummaryEn": "Grinds scrap wood into industrial sawdust for wood pellet fuel."
+    },
+    {
+      "id": "rec_wood_pellets",
+      "stationId": "biomass_briquette_press",
+      "inputs": [
+        {
+          "materialId": "mat_sawdust",
+          "kg": 15
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_wood_pellets",
+          "kg": 13.2
+        }
+      ],
+      "baseDurationSec": 6,
+      "energyKwhPerBatch": 1,
+      "eduProcessSummaryId": "Ekstrusi serbuk kayu menjadi wood pellet biofuel standar co-firing.",
+      "eduProcessSummaryEn": "Densifies sawdust into export-grade co-firing wood pellets."
+    },
+    {
+      "id": "rec_cardboard_bale",
+      "stationId": "hydraulic_baler",
+      "inputs": [
+        {
+          "materialId": "paper_cardboard",
+          "kg": 25
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_cardboard_bale",
+          "kg": 25
+        }
+      ],
+      "baseDurationSec": 5,
+      "energyKwhPerBatch": 0.5,
+      "eduProcessSummaryId": "Kardus kering dipress bal 25 kg agar mudah diangkut ke pabrik kertas.",
+      "eduProcessSummaryEn": "Bales dry cardboard into 25 kg stacks ready for paper mills."
+    },
+    {
+      "id": "rec_cardboard_pulp_raw",
+      "stationId": "paper_pulper",
+      "inputs": [
+        {
+          "materialId": "paper_cardboard",
+          "kg": 20
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_paper_pulp",
+          "kg": 17
+        }
+      ],
+      "baseDurationSec": 7,
+      "energyKwhPerBatch": 1.3,
+      "eduProcessSummaryId": "Hydro-pulper mengurai kardus menjadi bubur serat pulp daur ulang.",
+      "eduProcessSummaryEn": "Hydro-pulping breaks cardboard into clean recycled paper fiber pulp."
+    },
+    {
+      "id": "rec_cardboard_pulp_bale",
+      "stationId": "paper_pulper",
+      "inputs": [
+        {
+          "materialId": "mat_cardboard_bale",
+          "kg": 25
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_paper_pulp",
+          "kg": 21.25
+        }
+      ],
+      "baseDurationSec": 8,
+      "energyKwhPerBatch": 1.5,
+      "eduProcessSummaryId": "Mengolah 1 bal kardus penuh menjadi bal pulp siap cetak karton baru.",
+      "eduProcessSummaryEn": "Pulps a full 25 kg cardboard bale into recycled packaging fiber."
+    },
+    {
+      "id": "rec_cardboard_compost",
+      "stationId": "rotary_composter",
+      "mode": "compost",
+      "inputs": [
+        {
+          "materialId": "paper_cardboard",
+          "kg": 20
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_brown_compost",
+          "kg": 11
+        }
+      ],
+      "baseDurationSec": 7,
+      "energyKwhPerBatch": 0.5,
+      "eduProcessSummaryId": "Serat selulosa kardus diurai menjadi kompos coklat penyeimbang karbon.",
+      "eduProcessSummaryEn": "Cellulose cardboard fiber decomposes into high-carbon brown compost."
+    },
+    {
+      "id": "rec_paper_dirty_compost",
+      "stationId": "rotary_composter",
+      "mode": "compost",
+      "inputs": [
+        {
+          "materialId": "paper_dirty",
+          "kg": 20
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_paper_compost",
+          "kg": 10
+        }
+      ],
+      "baseDurationSec": 7,
+      "energyKwhPerBatch": 0.5,
+      "eduProcessSummaryId": "Kertas bungkus nasi berminyak dialihkan ke kompos alih-alih menumpuk di TPA.",
+      "eduProcessSummaryEn": "Oil-soiled paper composted instead of rejected into open landfill."
+    },
+    {
+      "id": "rec_paper_dirty_rdf",
+      "stationId": "rdf_thermal_press",
+      "mode": "rdf",
+      "inputs": [
+        {
+          "materialId": "paper_dirty",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_paper_rdf",
+          "kg": 7.5
+        }
+      ],
+      "baseDurationSec": 6,
+      "energyKwhPerBatch": 1,
+      "eduProcessSummaryId": "Kertas kotor kering dipadatkan menjadi pelet RDF berkalor tinggi.",
+      "eduProcessSummaryEn": "Densifies soiled paper into high-calorific RDF fuel pellets."
+    },
+    {
+      "id": "rec_clothes_wash",
+      "stationId": "textile_washer",
+      "inputs": [
+        {
+          "materialId": "textile_clothes",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_clean_clothes",
+          "kg": 9.5
+        }
+      ],
+      "baseDurationSec": 5,
+      "energyKwhPerBatch": 0.6,
+      "eduProcessSummaryId": "Pencucian industri menghapus bau & kotoran sebelum kurasi Thrift.",
+      "eduProcessSummaryEn": "Industrial wash strips odor and grime prior to Thrift curation."
+    },
+    {
+      "id": "rec_clothes_thrift_clean",
+      "stationId": "thrift_repair",
+      "inputs": [
+        {
+          "materialId": "mat_clean_clothes",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_thrift_fashion",
+          "kg": 4.5
+        }
+      ],
+      "baseDurationSec": 7,
+      "energyKwhPerBatch": 0.2,
+      "eduProcessSummaryId": "Pakaian bersih dikurasi menjadi busana thrift bernilai puncak.",
+      "eduProcessSummaryEn": "Cleaned garments curated into peak-margin thrift apparel."
+    },
+    {
+      "id": "rec_textile_scrap_mat",
+      "stationId": "thrift_repair",
+      "inputs": [
+        {
+          "materialId": "textile_scrap",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_woven_mat",
+          "kg": 4.25
+        }
+      ],
+      "baseDurationSec": 6,
+      "energyKwhPerBatch": 0.1,
+      "eduProcessSummaryId": "Kain perca dijahit menjadi keset & kain majun industri bengkel.",
+      "eduProcessSummaryEn": "Fabric scraps stitched into woven mats and industrial oil wipers."
+    },
+    {
+      "id": "rec_textile_scrap_rdf",
+      "stationId": "rdf_thermal_press",
+      "mode": "rdf",
+      "inputs": [
+        {
+          "materialId": "textile_scrap",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_textile_rdf",
+          "kg": 9
+        }
+      ],
+      "baseDurationSec": 6,
+      "energyKwhPerBatch": 1,
+      "eduProcessSummaryId": "Serat sintetis rusak dipress menjadi briket bahan bakar RDF tekstil.",
+      "eduProcessSummaryEn": "Non-repairable textiles compacted into industrial RDF fuel bales."
+    },
+    {
+      "id": "rec_alu_bale",
+      "stationId": "hydraulic_baler",
+      "inputs": [
+        {
+          "materialId": "metal_aluminum",
+          "kg": 25
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_alu_bale",
+          "kg": 25
+        }
+      ],
+      "baseDurationSec": 5,
+      "energyKwhPerBatch": 0.6,
+      "eduProcessSummaryId": "Kaleng aluminium dipress bal padat 25 kg sebelum masuk tungku smelter.",
+      "eduProcessSummaryEn": "Aluminum cans baled into dense 25 kg packs ready for smelting."
+    },
+    {
+      "id": "rec_alu_smelt",
+      "stationId": "induction_smelter",
+      "inputs": [
+        {
+          "materialId": "mat_alu_bale",
+          "kg": 25
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_alu_ingot",
+          "kg": 23
+        }
+      ],
+      "baseDurationSec": 10,
+      "energyKwhPerBatch": 3.5,
+      "eduProcessSummaryId": "Smelter induksi melebur bal aluminium menjadi ingot murni (hemat 95% energi).",
+      "eduProcessSummaryEn": "Induction smelting turns baled cans into pure ingots (95% energy saved)."
+    },
+    {
+      "id": "rec_iron_shred",
+      "stationId": "heavy_crusher",
+      "inputs": [
+        {
+          "materialId": "metal_iron",
+          "kg": 15
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_iron_shred",
+          "kg": 14.4
+        }
+      ],
+      "baseDurationSec": 6,
+      "energyKwhPerBatch": 1.5,
+      "eduProcessSummaryId": "Penghancuran berat menyeragamkan besi tua menjadi serpihan siap lebur.",
+      "eduProcessSummaryEn": "Heavy crusher sizes scrap iron into uniform furnace-ready shreds."
+    },
+    {
+      "id": "rec_iron_smelt",
+      "stationId": "induction_smelter",
+      "inputs": [
+        {
+          "materialId": "mat_iron_shred",
+          "kg": 25
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_steel_ingot",
+          "kg": 22.5
+        }
+      ],
+      "baseDurationSec": 10,
+      "energyKwhPerBatch": 4,
+      "eduProcessSummaryId": "Peleburan serpihan besi menjadi ingot baja konstruksi.",
+      "eduProcessSummaryEn": "Smelts shredded scrap iron into recycled steel ingots."
+    },
+    {
+      "id": "rec_wire_smelt",
+      "stationId": "induction_smelter",
+      "inputs": [
+        {
+          "materialId": "mat_steel_wire",
+          "kg": 25
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_steel_ingot",
+          "kg": 22.5
+        }
+      ],
+      "baseDurationSec": 10,
+      "energyKwhPerBatch": 4,
+      "eduProcessSummaryId": "Kawat baja sampingan ban bekas didaur ulang jadi ingot baja.",
+      "eduProcessSummaryEn": "Tire bead steel wire melted down into structural steel ingots."
+    },
+    {
+      "id": "rec_aerosol_neutralize",
+      "stationId": "hazmat_neutralizer",
+      "inputs": [
+        {
+          "materialId": "metal_aerosol",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_neutral_tin",
+          "kg": 4
+        }
+      ],
+      "baseDurationSec": 8,
+      "energyKwhPerBatch": 1.4,
+      "environmentScoreDelta": 1,
+      "eduProcessSummaryId": "Depressurize & pembersihan residu cat/propelan B3 sebelum peleburan aman.",
+      "eduProcessSummaryEn": "Depressurizes and strips paint/propellant residue before safe smelting."
+    },
+    {
+      "id": "rec_tin_smelt",
+      "stationId": "induction_smelter",
+      "inputs": [
+        {
+          "materialId": "mat_neutral_tin",
+          "kg": 25
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_tin_ingot",
+          "kg": 23
+        }
+      ],
+      "baseDurationSec": 10,
+      "energyKwhPerBatch": 3.6,
+      "eduProcessSummaryId": "Logam kaleng netral dilebur menjadi ingot timah/kaleng bersih.",
+      "eduProcessSummaryEn": "Neutralized aerosol tin scrap smelted into clean ingots."
+    },
+    {
+      "id": "rec_glass_sterilize",
+      "stationId": "glass_sterilizer",
+      "inputs": [
+        {
+          "materialId": "glass_bottle",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_refill_bottle",
+          "kg": 9.5
+        }
+      ],
+      "baseDurationSec": 5,
+      "energyKwhPerBatch": 0.7,
+      "eduProcessSummaryId": "Sterilisasi suhu tinggi & inspeksi retak botol kaca siap isi ulang.",
+      "eduProcessSummaryEn": "High-heat sterilization and crack screening for refillable glass bottles."
+    },
+    {
+      "id": "rec_glass_cullet",
+      "stationId": "heavy_crusher",
+      "inputs": [
+        {
+          "materialId": "glass_shards",
+          "kg": 15
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_glass_cullet",
+          "kg": 14.4
+        }
+      ],
+      "baseDurationSec": 6,
+      "energyKwhPerBatch": 1.2,
+      "eduProcessSummaryId": "Jaw crusher & ayak trommel menghasilkan cullet kaca untuk fiberglass.",
+      "eduProcessSummaryEn": "Jaw crusher and trommel sieve refine glass shards into furnace cullet."
+    },
+    {
+      "id": "rec_battery_neutralize",
+      "stationId": "hazmat_neutralizer",
+      "inputs": [
+        {
+          "materialId": "hazmat_battery",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "mat_black_mass",
+          "kg": 3.5
+        }
+      ],
+      "baseDurationSec": 8,
+      "energyKwhPerBatch": 1.6,
+      "environmentScoreDelta": 1,
+      "eduProcessSummaryId": "Discharge & pencacahan aman menghasilkan serbuk black mass kaya mineral.",
+      "eduProcessSummaryEn": "Safe discharge and shredding yields lithium/zinc-rich black mass."
+    },
+    {
+      "id": "rec_battery_extract",
+      "stationId": "ewaste_extractor",
+      "inputs": [
+        {
+          "materialId": "mat_black_mass",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_lithium_zinc",
+          "kg": 3.9
+        }
+      ],
+      "baseDurationSec": 12,
+      "energyKwhPerBatch": 2.8,
+      "environmentScoreDelta": 2,
+      "eduProcessSummaryId": "Hidrometalurgi memulihkan konsentrat litium & seng bernilai tinggi.",
+      "eduProcessSummaryEn": "Hydrometallurgy recovers strategic lithium & zinc concentrate."
+    },
+    {
+      "id": "rec_neon_neutralize",
+      "stationId": "hazmat_neutralizer",
+      "inputs": [
+        {
+          "materialId": "hazmat_neon",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_glass_cullet",
+          "kg": 3.75
+        },
+        {
+          "materialId": "prod_rare_phosphor",
+          "kg": 0.75,
+          "isByproduct": true
+        }
+      ],
+      "baseDurationSec": 8,
+      "energyKwhPerBatch": 1.5,
+      "environmentScoreDelta": 2,
+      "eduProcessSummaryId": "Penangkapan vakum merkuri memisahkan 75% kaca cullet + 15% fosfor netral.",
+      "eduProcessSummaryEn": "Vacuum mercury capture separates 75% clean cullet plus 15% rare phosphor."
+    },
+    {
+      "id": "rec_ewaste_repair",
+      "stationId": "thrift_repair",
+      "inputs": [
+        {
+          "materialId": "hazmat_ewaste",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_refurbished_elec",
+          "kg": 4.25
+        }
+      ],
+      "baseDurationSec": 10,
+      "energyKwhPerBatch": 0.5,
+      "environmentScoreDelta": 1,
+      "eduProcessSummaryId": "Servis & kanibalisasi komponen menghidupkan kembali elektronik bekas.",
+      "eduProcessSummaryEn": "Diagnostics and repair restore discarded electronics for reuse."
+    },
+    {
+      "id": "rec_ewaste_urban_mining",
+      "stationId": "ewaste_extractor",
+      "inputs": [
+        {
+          "materialId": "hazmat_ewaste",
+          "kg": 5
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_gold_copper_conc",
+          "kg": 1
+        },
+        {
+          "materialId": "mat_hdpe_flakes",
+          "kg": 2.25,
+          "isByproduct": true
+        }
+      ],
+      "baseDurationSec": 12,
+      "energyKwhPerBatch": 3,
+      "environmentScoreDelta": 2,
+      "eduProcessSummaryId": "Urban mining mengekstrak 20% konsentrat emas/tembaga + 45% casing HDPE.",
+      "eduProcessSummaryEn": "Urban mining extracts 20% gold/copper concentrate plus 45% HDPE flakes."
+    },
+    {
+      "id": "rec_medical_incinerate",
+      "stationId": "rotary_incinerator",
+      "inputs": [
+        {
+          "materialId": "hazmat_medical",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_inert_ash",
+          "kg": 1.5
+        }
+      ],
+      "baseDurationSec": 10,
+      "energyKwhPerBatch": -2,
+      "subsidyRpPerBatch": 80000,
+      "environmentScoreDelta": 3,
+      "eduProcessSummaryId": "Insinerasi >1.000°C + scrubber memusnahkan patogen, menghasilkan abu netral & subsidi Pemda.",
+      "eduProcessSummaryEn": ">1,000°C scrubbed incineration destroys pathogens, yielding inert ash and municipal subsidy."
+    },
+    {
+      "id": "rec_nir_pet_dirty",
+      "stationId": "nir_optical_table",
+      "inputs": [
+        {
+          "materialId": "plastic_pet_dirty",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_nir_pet_grade_a",
+          "kg": 8.8
+        }
+      ],
+      "baseDurationSec": 4,
+      "energyKwhPerBatch": 0.6,
+      "environmentScoreDelta": 1,
+      "eduProcessSummaryId": "Sensor NIR AI memisahkan 88% PET Grade-A murni langsung dari aliran campur.",
+      "eduProcessSummaryEn": "NIR AI optics recover 88% Grade-A pure PET directly from mixed streams."
+    },
+    {
+      "id": "rec_nir_pet_clear",
+      "stationId": "nir_optical_table",
+      "inputs": [
+        {
+          "materialId": "plastic_pet_clear",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_nir_pet_grade_a",
+          "kg": 9.6
+        }
+      ],
+      "baseDurationSec": 3,
+      "energyKwhPerBatch": 0.4,
+      "environmentScoreDelta": 1,
+      "eduProcessSummaryId": "Pemindaian optik cepat botol PET bening dengan efisiensi pemulihan 96%.",
+      "eduProcessSummaryEn": "High-speed optical sorting of clear PET bottles with 96% recovery yield."
+    },
+    {
+      "id": "rec_petase_flakes",
+      "stationId": "petase_bioreactor",
+      "inputs": [
+        {
+          "materialId": "mat_pet_flakes",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_rpet_monomer_virgin",
+          "kg": 9
+        }
+      ],
+      "baseDurationSec": 12,
+      "energyKwhPerBatch": 1.4,
+      "environmentScoreDelta": 4.5,
+      "eduProcessSummaryId": "Enzim PETase/MHETase memecah flakes PET menjadi monomer murni (-92% CO₂).",
+      "eduProcessSummaryEn": "PETase/MHETase enzymes depolymerize flakes into virgin-grade monomer (-92% CO₂)."
+    },
+    {
+      "id": "rec_petase_polyester",
+      "stationId": "petase_bioreactor",
+      "inputs": [
+        {
+          "materialId": "textile_scrap",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_rpet_monomer_virgin",
+          "kg": 6.5
+        }
+      ],
+      "baseDurationSec": 14,
+      "energyKwhPerBatch": 1.8,
+      "environmentScoreDelta": 4,
+      "eduProcessSummaryId": "Enzim mengurai poliester kain perca menjadi bahan baku botol rPET baru.",
+      "eduProcessSummaryEn": "Enzymatic hydrolysis turns polyester textile scraps into new rPET feedstock."
+    },
+    {
+      "id": "rec_pyrolysis_sachet_scrubbed",
+      "stationId": "catalytic_pyrolysis",
+      "mode": "pyrolysis_scrubbed",
+      "inputs": [
+        {
+          "materialId": "plastic_sachet",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_pyrolysis_syncrude",
+          "kg": 5.5
+        }
+      ],
+      "baseDurationSec": 10,
+      "energyKwhPerBatch": 2.2,
+      "environmentScoreDelta": 1.5,
+      "eduProcessSummaryId": "Pirolisis katalitik + scrubber sulfur mengubah sachet residu jadi BBM bersih.",
+      "eduProcessSummaryEn": "Catalytic pyrolysis with sulfur scrubber converts sachets into clean syncrude."
+    },
+    {
+      "id": "rec_pyrolysis_sachet_raw",
+      "stationId": "catalytic_pyrolysis",
+      "mode": "pyrolysis_raw",
+      "inputs": [
+        {
+          "materialId": "plastic_sachet",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_pyrolysis_syncrude",
+          "kg": 6.2
+        }
+      ],
+      "baseDurationSec": 7,
+      "energyKwhPerBatch": 1.5,
+      "environmentScoreDelta": -3.5,
+      "eduProcessSummaryId": "Pirolisis cepat tanpa scrubber: hasil sedikit lebih tinggi namun memicu emisi sulfur (-3,5 skor lingkungan).",
+      "eduProcessSummaryEn": "Unscrubbed fast pyrolysis: slightly higher yield but triggers sulfur emission penalty (-3.5 env score)."
+    },
+    {
+      "id": "rec_htc_biochar_veg",
+      "stationId": "htc_biochar_reactor",
+      "inputs": [
+        {
+          "materialId": "organic_veg",
+          "kg": 20
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_htc_biochar",
+          "kg": 6
+        }
+      ],
+      "baseDurationSec": 11,
+      "energyKwhPerBatch": 1.6,
+      "environmentScoreDelta": 5,
+      "eduProcessSummaryId": "Karbonisasi hidrotermal biomassa basah mengunci karbon & menghasilkan Kredit Karbon.",
+      "eduProcessSummaryEn": "Hydrothermal carbonization locks wet biomass carbon and earns Carbon Credits."
+    },
+    {
+      "id": "rec_htc_biochar_leaves",
+      "stationId": "htc_biochar_reactor",
+      "inputs": [
+        {
+          "materialId": "organic_leaves",
+          "kg": 15
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_htc_biochar",
+          "kg": 7.5
+        }
+      ],
+      "baseDurationSec": 9,
+      "energyKwhPerBatch": 1.2,
+      "environmentScoreDelta": 5.5,
+      "eduProcessSummaryId": "Daun kering berkarbon tinggi diubah menjadi Biochar HTC penyubur tanah.",
+      "eduProcessSummaryEn": "High-carbon dry leaves convert cleanly into soil-enriching HTC Biochar."
+    },
+    {
+      "id": "rec_bioleach_ewaste",
+      "stationId": "bioleaching_lab",
+      "inputs": [
+        {
+          "materialId": "hazmat_ewaste",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_bioleached_metals",
+          "kg": 2.2
+        }
+      ],
+      "baseDurationSec": 16,
+      "energyKwhPerBatch": 2,
+      "environmentScoreDelta": 5,
+      "subsidyRpPerBatch": 45000,
+      "eduProcessSummaryId": "Bakteri Acidithiobacillus melarutkan emas & tembaga dari PCB tanpa sianida.",
+      "eduProcessSummaryEn": "Acidithiobacillus bacteria recover gold & copper from PCBs without cyanide."
+    },
+    {
+      "id": "rec_bioleach_battery",
+      "stationId": "bioleaching_lab",
+      "inputs": [
+        {
+          "materialId": "hazmat_battery",
+          "kg": 10
+        }
+      ],
+      "outputs": [
+        {
+          "materialId": "prod_bioleached_metals",
+          "kg": 1.8
+        }
+      ],
+      "baseDurationSec": 15,
+      "energyKwhPerBatch": 1.9,
+      "environmentScoreDelta": 4.5,
+      "subsidyRpPerBatch": 40000,
+      "eduProcessSummaryId": "Bioleaching mengekstrak kobalt & nikel dari baterai bekas secara aman.",
+      "eduProcessSummaryEn": "Bioleaching safely recovers cobalt and nickel from spent batteries."
+    }
+  ],
+  "satireAndWorkerTuning": {
+    "workerHireCostRp": 75000,
+    "workerPpeCostRp": 65000,
+    "workerDailyWageRp": 15000,
+    "manualNguliBoostMult": 1.6,
+    "whistleRadiusM": 35,
+    "whistleBuffSec": 15,
+    "whistleCooldownSec": 30,
+    "rainNonMotorSpeedMult": 0.8,
+    "rainWasherSpeedMult": 1.25,
+    "dlhSidakIntervalDays": 3,
+    "dlhAdipuraThreshold": 85,
+    "dlhFineThreshold": 60,
+    "dlhAdipuraGrantRp": 50000,
+    "dlhSidakFineRp": 35000,
+    "debugSecretKey": "aduhai"
+  }
+}
