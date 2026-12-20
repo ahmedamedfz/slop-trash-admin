@@ -75,6 +75,14 @@ export interface WorldTuningConfig {
   truckIntervalSec: number;
   truckDumpTons: number;
   initialMountainKg: number;
+  baseDayDurationSec: number;
+  minDayDurationSec: number;
+  daySpeedProgressionScale: number;
+  gravity: number;
+  variantCount: number;
+  sizeScaleMin: number;
+  sizeScaleMax: number;
+  maxPileParticles: number;
   fatiguePerPickup: number;
   fatiguePerMoveMeter: number;
   fatigueMaxCapPenalty: number;
@@ -93,12 +101,32 @@ export interface WorldTuningConfig {
   particleRadius: number;
   sleepVelocityThreshold: number;
   activePileTargetCount: number;
+  enableFrustumCulling: boolean;
+  enableOcclusionCulling: boolean;
+  enableDistanceCulling: boolean;
+  enableBackfaceCulling: boolean;
+  enablePhysicsCulling: boolean;
+  enableTickThrottling: boolean;
+  distanceCullRadius: number;
+  physicsCullRadius: number;
+  enableHlod: boolean;
+  hlodDetailRadius: number;
+  hlodProxyRadius: number;
+  debugSecretKey?: string;
 }
 
 export const DEFAULT_WORLD_TUNING_CONFIG: WorldTuningConfig = {
   truckIntervalSec: 90,
-  truckDumpTons: 8,
+  truckDumpTons: 7,
   initialMountainKg: 55000000000,
+  baseDayDurationSec: 86400,
+  minDayDurationSec: 57600,
+  daySpeedProgressionScale: 0.0006,
+  gravity: -38,
+  variantCount: 4,
+  sizeScaleMin: 1.0,
+  sizeScaleMax: 4.0,
+  maxPileParticles: 0,
   fatiguePerPickup: 1.6,
   fatiguePerMoveMeter: 0.14,
   fatigueMaxCapPenalty: 62,
@@ -116,7 +144,19 @@ export const DEFAULT_WORLD_TUNING_CONFIG: WorldTuningConfig = {
   verletSubsteps: 2,
   particleRadius: 0.34,
   sleepVelocityThreshold: 0.04,
-  activePileTargetCount: 210,
+  activePileTargetCount: 550000,
+  enableFrustumCulling: false,
+  enableOcclusionCulling: false,
+  enableDistanceCulling: false,
+  enableBackfaceCulling: false,
+  enablePhysicsCulling: false,
+  enableTickThrottling: false,
+  distanceCullRadius: 160,
+  physicsCullRadius: 52,
+  enableHlod: true,
+  hlodDetailRadius: 200,
+  hlodProxyRadius: 500,
+  debugSecretKey: 'aduhai',
 };
 
 export interface WorldTuningRow {

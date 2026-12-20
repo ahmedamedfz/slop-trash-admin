@@ -3,12 +3,15 @@ import {
   Activity,
   AlertTriangle,
   Archive,
+  Boxes,
   Check,
   ChevronDown,
   ChevronUp,
+  Clock,
   Code2,
   Copy,
   Cpu,
+  Gauge,
   History,
   Loader2,
   RefreshCw,
@@ -27,7 +30,100 @@ import {
 import { supabase } from '../lib/supabase';
 import { useToast } from '../components/ToastProvider';
 
-type NumericFieldKey = keyof WorldTuningConfig;
+type WorldTuningKey = keyof WorldTuningConfig;
+
+type BooleanFieldKey = {
+  [K in WorldTuningKey]: WorldTuningConfig[K] extends boolean ? K : never;
+}[WorldTuningKey];
+
+type NumericFieldKey = {
+  [K in WorldTuningKey]: WorldTuningConfig[K] extends number ? K : never;
+}[WorldTuningKey];
+
+interface BooleanToggleSpec {
+  key: BooleanFieldKey;
+  label: string;
+  description: string;
+}
+
+const CULLING_TOGGLES: BooleanToggleSpec[] = [
+  {
+    key: 'enableFrustumCulling',
+    label: 'Frustum Culling',
+    description: 'Lewati render chunk di luar FOV kamera',
+  },
+  {
+    key: 'enableOcclusionCulling',
+    label: 'Occlusion Culling',
+    description: 'Sembunyikan sampah inti yang terkubur di dalam gunung',
+  },
+  {
+    key: 'enableDistanceCulling',
+    label: 'Distance Culling',
+    description: 'Batasi render sampah di luar radius jarak kamera',
+  },
+  {
+    key: 'enableBackfaceCulling',
+    label: 'Backface Culling',
+    description: 'Hanya render sisi depan poligon / FrontSide',
+  },
+  {
+    key: 'enablePhysicsCulling',
+    label: 'Physics Culling',
+    description: 'Hentikan komputasi fisika di luar radius aktif',
+  },
+  {
+    key: 'enableTickThrottling',
+    label: 'Tick / Update Throttling',
+    description: 'Kurangi frekuensi update matriks & animasi jauh',
+  },
+  {
+    key: 'enableHlod',
+    label: 'HLOD Proxy Mesh (1.6 km × 1.1 km)',
+    description:
+      'Bungkus gunung sampah jauh (> 500m) menjadi 1 Proxy Mesh ringan; muat objek sampah kecil hanya dalam radius 100–200m',
+  },
+];
+
+const CULLING_NUMERIC_FIELDS: FieldSpec[] = [
+  {
+    key: 'distanceCullRadius',
+    label: 'Distance Cull Radius',
+    unit: 'm',
+    description: 'Camera distance radius beyond which trash instances are culled (40–1600 m).',
+    min: 40,
+    max: 1600,
+    step: 10,
+  },
+  {
+    key: 'physicsCullRadius',
+    label: 'Physics Cull Radius',
+    unit: 'm',
+    description: 'Active physics simulation radius around the player/camera (15–300 m).',
+    min: 15,
+    max: 300,
+    step: 1,
+  },
+  {
+    key: 'hlodDetailRadius',
+    label: 'HLOD Detail Radius',
+    unit: 'm',
+    description: 'Full 3D small objects render radius around the camera (50–500 m).',
+    min: 50,
+    max: 500,
+    step: 10,
+  },
+  {
+    key: 'hlodProxyRadius',
+    label: 'HLOD Proxy Radius',
+    unit: 'm',
+    description:
+      'Distance beyond which only the lightweight HLOD Proxy Mesh is rendered with 0 small objects drawn (200–1500 m).',
+    min: 200,
+    max: 1500,
+    step: 10,
+  },
+];
 
 interface FieldSpec {
   key: NumericFieldKey;
@@ -38,13 +134,16 @@ interface FieldSpec {
   max: number;
   step: number;
   isMountainKg?: boolean;
+  unboundedMax?: boolean;
+  isDurationSec?: boolean;
+  zeroMeansUnlimited?: boolean;
 }
 
 interface CardSpec {
   id: string;
   title: string;
   subtitle: string;
-  accent: 'amber' | 'rose' | 'orange' | 'emerald';
+  accent: 'amber' | 'sky' | 'emerald' | 'violet' | 'rose' | 'orange';
   fields: FieldSpec[];
 }
 
@@ -68,7 +167,7 @@ const TUNING_CARDS: CardSpec[] = [
         key: 'truckDumpTons',
         label: 'Truck Dump Payload',
         unit: 'tons',
-        description: 'Metric tons of new trash dumped per truck arrival.',
+        description: 'Metric tons of new trash dumped per truck arrival (1–50 t).',
         min: 1,
         max: 50,
         step: 0.5,
@@ -87,10 +186,149 @@ const TUNING_CARDS: CardSpec[] = [
         key: 'activePileTargetCount',
         label: 'Active Pile Target Count',
         unit: 'items',
-        description: 'Target number of simulated pickup items active on the pile.',
+        description:
+          'Target number of simulated pickup items active on the pile (up to 1,000,000+ with no cap).',
         min: 30,
-        max: 600,
+        max: 1_000_000,
+        step: 1_000,
+        unboundedMax: true,
+      },
+      {
+        key: 'maxPileParticles',
+        label: 'Max Pile Particles Cap',
+        unit: 'items',
+        description: 'Hard particle ceiling for the 3D pile. Set to 0 for unlimited particles.',
+        min: 0,
+        max: 50_000,
+        step: 100,
+        unboundedMax: true,
+        zeroMeansUnlimited: true,
+      },
+    ],
+  },
+  {
+    id: 'cycle',
+    title: 'Day / Night Cycle & Progression',
+    subtitle: '24-hour in-game day length and progression-driven speed scaling.',
+    accent: 'sky',
+    fields: [
+      {
+        key: 'baseDayDurationSec',
+        label: 'Base 24h Day Duration',
+        unit: 'sec',
+        description: 'Real seconds per 24 in-game hours at start (60s up to 86400s = 24 real hours).',
+        min: 60,
+        max: 86_400,
+        step: 10,
+        isDurationSec: true,
+      },
+      {
+        key: 'minDayDurationSec',
+        label: 'Min 24h Day Duration',
+        unit: 'sec',
+        description:
+          'Minimum real seconds per 24 in-game hours at high progression (30s up to 86400s = 24 real hours).',
+        min: 30,
+        max: 86_400,
+        step: 10,
+        isDurationSec: true,
+      },
+      {
+        key: 'daySpeedProgressionScale',
+        label: 'Day Speed Progression Scale',
+        unit: 'rate',
+        description: 'How quickly player progression accelerates the 24-hour cycle toward the minimum.',
+        min: 0,
+        max: 0.01,
+        step: 0.0001,
+      },
+    ],
+  },
+  {
+    id: 'physics',
+    title: 'Verlet, Gravity & Spatial Grid',
+    subtitle: 'Gravity acceleration, solver substeps, collision cell size, and sleep threshold.',
+    accent: 'emerald',
+    fields: [
+      {
+        key: 'gravity',
+        label: 'Gravity',
+        unit: 'm/s²',
+        description: 'Downward gravitational acceleration applied to falling trash (negative value).',
+        min: -60,
+        max: -10,
+        step: 0.5,
+      },
+      {
+        key: 'spatialGridCellSize',
+        label: 'Spatial Grid Cell Size',
+        unit: 'm',
+        description: 'Broad-phase spatial hash grid cell width in meters.',
+        min: 0.4,
+        max: 5.0,
+        step: 0.1,
+      },
+      {
+        key: 'verletSubsteps',
+        label: 'Verlet Substeps',
+        unit: 'steps',
+        description: 'Constraint relaxation iterations per physics frame.',
+        min: 1,
+        max: 8,
         step: 1,
+      },
+      {
+        key: 'particleRadius',
+        label: 'Particle Radius',
+        unit: 'm',
+        description: 'Collision radius for simulated trash pile particles.',
+        min: 0.1,
+        max: 1.2,
+        step: 0.02,
+      },
+      {
+        key: 'sleepVelocityThreshold',
+        label: 'Sleep Velocity Threshold',
+        unit: 'm/s',
+        description: 'Speed below which resting particles freeze to save CPU.',
+        min: 0.005,
+        max: 0.5,
+        step: 0.005,
+      },
+    ],
+  },
+  {
+    id: 'variants',
+    title: 'Waste Geometry & Scale Variants',
+    subtitle: 'Procedural shape diversity and random visual/physics scale range per item.',
+    accent: 'violet',
+    fields: [
+      {
+        key: 'variantCount',
+        label: 'Shape Variants per Type',
+        unit: 'shapes',
+        description: 'Number of procedural 3D shape variants generated per waste type (1–4).',
+        min: 1,
+        max: 4,
+        step: 1,
+      },
+      {
+        key: 'sizeScaleMin',
+        label: 'Min Size Scale',
+        unit: '×',
+        description: 'Minimum random visual and physics size multiplier for spawned waste.',
+        min: 0.5,
+        max: 2.0,
+        step: 0.05,
+      },
+      {
+        key: 'sizeScaleMax',
+        label: 'Max Size Scale',
+        unit: '×',
+        description: 'Maximum random visual and physics size multiplier for spawned waste.',
+        min: 1.0,
+        max: 4.0,
+        step: 0.05,
       },
     ],
   },
@@ -227,50 +465,6 @@ const TUNING_CARDS: CardSpec[] = [
       },
     ],
   },
-  {
-    id: 'physics',
-    title: 'Verlet & Spatial Grid Physics',
-    subtitle: 'Solver substeps, collision cell size, particle radius, and sleep threshold.',
-    accent: 'emerald',
-    fields: [
-      {
-        key: 'spatialGridCellSize',
-        label: 'Spatial Grid Cell Size',
-        unit: 'm',
-        description: 'Broad-phase spatial hash grid cell width in meters.',
-        min: 0.4,
-        max: 5.0,
-        step: 0.1,
-      },
-      {
-        key: 'verletSubsteps',
-        label: 'Verlet Substeps',
-        unit: 'steps',
-        description: 'Constraint relaxation iterations per physics frame.',
-        min: 1,
-        max: 8,
-        step: 1,
-      },
-      {
-        key: 'particleRadius',
-        label: 'Particle Radius',
-        unit: 'm',
-        description: 'Collision radius for simulated trash pile particles.',
-        min: 0.1,
-        max: 1.2,
-        step: 0.02,
-      },
-      {
-        key: 'sleepVelocityThreshold',
-        label: 'Sleep Velocity Threshold',
-        unit: 'm/s',
-        description: 'Speed below which resting particles freeze to save CPU.',
-        min: 0.005,
-        max: 0.5,
-        step: 0.005,
-      },
-    ],
-  },
 ];
 
 const SNAPSHOT_TABLES = [
@@ -288,17 +482,24 @@ function mergeWithDefaults(raw: Partial<WorldTuningConfig> | null | undefined): 
   if (!raw || typeof raw !== 'object') {
     return merged;
   }
-  (Object.keys(DEFAULT_WORLD_TUNING_CONFIG) as NumericFieldKey[]).forEach((key) => {
-    const val = raw[key];
-    if (typeof val === 'number' && Number.isFinite(val)) {
-      merged[key] = val;
+  const mergedRecord = merged as unknown as Record<string, number | boolean>;
+  const rawRecord = raw as Record<string, unknown>;
+  (Object.keys(DEFAULT_WORLD_TUNING_CONFIG) as WorldTuningKey[]).forEach((key) => {
+    const defaultVal = DEFAULT_WORLD_TUNING_CONFIG[key];
+    const val = rawRecord[key];
+    if (typeof defaultVal === 'boolean') {
+      if (typeof val === 'boolean') {
+        mergedRecord[key] = val;
+      }
+    } else if (typeof val === 'number' && Number.isFinite(val)) {
+      mergedRecord[key] = val;
     }
   });
   return merged;
 }
 
 function configsEqual(a: WorldTuningConfig, b: WorldTuningConfig): boolean {
-  return (Object.keys(DEFAULT_WORLD_TUNING_CONFIG) as NumericFieldKey[]).every(
+  return (Object.keys(DEFAULT_WORLD_TUNING_CONFIG) as WorldTuningKey[]).every(
     (key) => a[key] === b[key],
   );
 }
@@ -306,6 +507,20 @@ function configsEqual(a: WorldTuningConfig, b: WorldTuningConfig): boolean {
 function formatTonsFromKg(kg: number): string {
   const tons = kg / 1000;
   return `${Math.round(tons).toLocaleString('en-US')} t`;
+}
+
+function formatDurationSec(totalSec: number): string {
+  const clamped = Math.max(0, Math.round(totalSec));
+  const hours = Math.floor(clamped / 3600);
+  const mins = Math.floor((clamped % 3600) / 60);
+  const secs = clamped % 60;
+  if (hours > 0) {
+    return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+  }
+  if (mins > 0) {
+    return secs > 0 ? `${mins}m ${secs}s` : `${mins}m`;
+  }
+  return `${secs}s`;
 }
 
 function formatDate(iso: string | null | undefined): string {
@@ -364,6 +579,10 @@ function getCardIcon(id: string) {
   switch (id) {
     case 'inflow':
       return <Truck className="h-4 w-4 text-amber-400" />;
+    case 'cycle':
+      return <Clock className="h-4 w-4 text-sky-400" />;
+    case 'variants':
+      return <Boxes className="h-4 w-4 text-violet-400" />;
     case 'fatigue':
       return <Activity className="h-4 w-4 text-rose-400" />;
     case 'qte':
@@ -441,16 +660,27 @@ export function WorldTuningModule({ isAdmin }: { isAdmin: boolean }) {
   }, [config, savedConfig, isPublished, savedIsPublished]);
 
   const dirtyFieldCount = useMemo(() => {
-    return (Object.keys(DEFAULT_WORLD_TUNING_CONFIG) as NumericFieldKey[]).filter(
+    return (Object.keys(DEFAULT_WORLD_TUNING_CONFIG) as WorldTuningKey[]).filter(
       (key) => config[key] !== savedConfig[key],
     ).length;
   }, [config, savedConfig]);
+
+  const activeCullingToggleCount = useMemo(() => {
+    return CULLING_TOGGLES.filter((toggle) => config[toggle.key]).length;
+  }, [config]);
 
   const handleFieldChange = (key: NumericFieldKey, rawValue: number) => {
     if (!Number.isFinite(rawValue)) return;
     setConfig((prev) => ({
       ...prev,
       [key]: rawValue,
+    }));
+  };
+
+  const handleToggleChange = (key: BooleanFieldKey, nextValue: boolean) => {
+    setConfig((prev) => ({
+      ...prev,
+      [key]: nextValue,
     }));
   };
 
@@ -758,6 +988,33 @@ export function WorldTuningModule({ isAdmin }: { isAdmin: boolean }) {
         </div>
       </div>
 
+      {/* Debug Mode Secret Key Card */}
+      <div className="rounded-xl border border-fuchsia-500/35 bg-slate-900/80 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="text-sm font-bold text-fuchsia-300">
+              In-Game Debug Mode Secret Key
+            </h3>
+            <p className="text-xs text-slate-400">
+              Ketik kata kunci ini di dalam game untuk membuka panel Debug (Unlimited Money, Speed, Unlock 22 Stasiun, Teleport).
+            </p>
+          </div>
+          <input
+            type="text"
+            value={config.debugSecretKey ?? 'aduhai'}
+            disabled={!isAdmin || saving}
+            onChange={(e) =>
+              setConfig((prev) => ({
+                ...prev,
+                debugSecretKey: e.target.value,
+              }))
+            }
+            placeholder="aduhai"
+            className="w-56 rounded-lg border border-fuchsia-500/40 bg-slate-950 px-3 py-2 font-mono text-xs font-bold text-fuchsia-200 focus:border-fuchsia-400 focus:outline-none disabled:opacity-50"
+          />
+        </div>
+      </div>
+
       {/* Error Banner */}
       {loadError && (
         <div className="flex items-start gap-3 rounded-xl border border-rose-500/40 bg-rose-950/30 p-4 text-sm text-rose-200">
@@ -838,6 +1095,22 @@ export function WorldTuningModule({ isAdmin }: { isAdmin: boolean }) {
                             {formatTonsFromKg(value)}
                           </span>
                         )}
+                        {field.isDurationSec && (
+                          <span className="rounded border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[11px] tabular-nums text-sky-300">
+                            {formatDurationSec(value)} / 24h
+                          </span>
+                        )}
+                        {field.zeroMeansUnlimited && (
+                          <span
+                            className={`rounded border px-2 py-0.5 font-mono text-[11px] tabular-nums ${
+                              value === 0
+                                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                                : 'border-slate-700 bg-slate-800/80 text-slate-300'
+                            }`}
+                          >
+                            {value === 0 ? 'Unlimited' : `${Math.round(value).toLocaleString('en-US')} max`}
+                          </span>
+                        )}
                       </div>
 
                       <p className="mt-0.5 text-[11px] text-slate-400">{field.description}</p>
@@ -868,7 +1141,7 @@ export function WorldTuningModule({ isAdmin }: { isAdmin: boolean }) {
                             type="number"
                             disabled={!isAdmin || saving}
                             min={field.isMountainKg ? 0 : field.min}
-                            max={field.isMountainKg ? undefined : field.max}
+                            max={field.isMountainKg || field.unboundedMax ? undefined : field.max}
                             step={field.isMountainKg ? 100_000_000 : field.step}
                             value={value}
                             onChange={(e) => {
@@ -878,7 +1151,7 @@ export function WorldTuningModule({ isAdmin }: { isAdmin: boolean }) {
                               }
                             }}
                             className={`bg-transparent px-2.5 py-1.5 text-right font-mono text-xs tabular-nums text-slate-100 outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
-                              field.isMountainKg ? 'w-36' : 'w-20'
+                              field.isMountainKg ? 'w-36' : field.unboundedMax ? 'w-28' : 'w-24'
                             }`}
                           />
                           <span className="border-l border-slate-800 bg-slate-900 px-2 py-1.5 font-mono text-[11px] text-slate-400">
@@ -892,6 +1165,170 @@ export function WorldTuningModule({ isAdmin }: { isAdmin: boolean }) {
               </div>
             </section>
           ))}
+
+          {/* Culling & Performance Optimization */}
+          <section className="flex flex-col rounded-xl border border-slate-800 bg-slate-900/70 shadow-lg xl:col-span-2">
+            <header className="flex items-start justify-between border-b border-slate-800/90 px-5 py-4">
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 rounded-lg border border-slate-800 bg-slate-950 p-2">
+                  <Gauge className="h-4 w-4 text-cyan-400" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-slate-100">
+                    Culling &amp; Performance Optimization
+                  </h3>
+                  <p className="mt-0.5 text-xs text-slate-400">
+                    Independent rendering and physics culling switches with configurable cutoff radii.
+                  </p>
+                </div>
+              </div>
+              <span className="rounded bg-slate-800/80 px-2 py-0.5 font-mono text-[11px] tabular-nums text-slate-400">
+                {activeCullingToggleCount}/{CULLING_TOGGLES.length} toggles ON
+              </span>
+            </header>
+
+            <div className="space-y-5 p-5">
+              {/* Independent Boolean Toggles */}
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+                {CULLING_TOGGLES.map((toggle) => {
+                  const enabled = config[toggle.key];
+                  const savedEnabled = savedConfig[toggle.key];
+                  const fieldDirty = enabled !== savedEnabled;
+
+                  return (
+                    <div
+                      key={toggle.key}
+                      className={`flex items-start justify-between gap-3 rounded-lg border p-3.5 transition ${
+                        enabled
+                          ? 'border-cyan-500/40 bg-cyan-950/20'
+                          : 'border-slate-800 bg-slate-950/60'
+                      }`}
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <label
+                            htmlFor={`tuning-${toggle.key}`}
+                            className="cursor-pointer text-xs font-semibold text-slate-100"
+                          >
+                            {toggle.label}
+                          </label>
+                          {fieldDirty && (
+                            <span
+                              className="h-1.5 w-1.5 rounded-full bg-amber-400"
+                              title={`Saved value: ${savedEnabled ? 'ON' : 'OFF'}`}
+                            />
+                          )}
+                        </div>
+                        <code className="mt-0.5 block text-[10px] text-slate-500">
+                          {toggle.key}
+                        </code>
+                        <p className="mt-1.5 text-[11px] leading-snug text-slate-400">
+                          {toggle.description}
+                        </p>
+                      </div>
+
+                      <button
+                        id={`tuning-${toggle.key}`}
+                        type="button"
+                        role="switch"
+                        aria-checked={enabled}
+                        aria-label={toggle.label}
+                        disabled={!isAdmin || saving}
+                        onClick={() => handleToggleChange(toggle.key, !enabled)}
+                        className={`relative mt-0.5 inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition focus:outline-none focus:ring-2 focus:ring-cyan-500/50 disabled:cursor-not-allowed disabled:opacity-50 ${
+                          enabled
+                            ? 'border-cyan-400/60 bg-cyan-500'
+                            : 'border-slate-700 bg-slate-800'
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition ${
+                            enabled ? 'translate-x-4' : 'translate-x-0.5'
+                          }`}
+                        />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Numeric Radius Inputs */}
+              <div className="grid grid-cols-1 gap-4 border-t border-slate-800/80 pt-4 md:grid-cols-2">
+                {CULLING_NUMERIC_FIELDS.map((field) => {
+                  const value = config[field.key];
+                  const savedValue = savedConfig[field.key];
+                  const fieldDirty = value !== savedValue;
+                  const sliderValue = Math.min(field.max, Math.max(field.min, value));
+
+                  return (
+                    <div
+                      key={field.key}
+                      className="rounded-lg border border-slate-800/90 bg-slate-950/50 p-3.5"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <label
+                            htmlFor={`tuning-${field.key}`}
+                            className="text-xs font-semibold text-slate-200"
+                          >
+                            {field.label}
+                          </label>
+                          <code className="text-[11px] text-slate-500">{field.key}</code>
+                          {fieldDirty && (
+                            <span
+                              className="h-1.5 w-1.5 rounded-full bg-amber-400"
+                              title={`Saved value: ${savedValue}`}
+                            />
+                          )}
+                        </div>
+                      </div>
+
+                      <p className="mt-0.5 text-[11px] text-slate-400">{field.description}</p>
+
+                      <div className="mt-2.5 flex items-center gap-3">
+                        <input
+                          type="range"
+                          aria-label={`${field.label} slider`}
+                          disabled={!isAdmin || saving}
+                          min={field.min}
+                          max={field.max}
+                          step={field.step}
+                          value={sliderValue}
+                          onChange={(e) => {
+                            const next = Number(e.target.value);
+                            handleFieldChange(field.key, next);
+                          }}
+                          className="h-1.5 flex-1 cursor-pointer appearance-none rounded-lg bg-slate-800 accent-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+                        />
+
+                        <div className="flex items-center overflow-hidden rounded-lg border border-slate-700 bg-slate-950 focus-within:border-cyan-500/70">
+                          <input
+                            id={`tuning-${field.key}`}
+                            type="number"
+                            disabled={!isAdmin || saving}
+                            min={field.min}
+                            max={field.max}
+                            step={field.step}
+                            value={value}
+                            onChange={(e) => {
+                              const parsed = Number(e.target.value);
+                              if (!Number.isNaN(parsed)) {
+                                handleFieldChange(field.key, parsed);
+                              }
+                            }}
+                            className="w-24 bg-transparent px-2.5 py-1.5 text-right font-mono text-xs tabular-nums text-slate-100 outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                          />
+                          <span className="border-l border-slate-800 bg-slate-900 px-2 py-1.5 font-mono text-[11px] text-slate-400">
+                            {field.unit}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
         </div>
       )}
 
